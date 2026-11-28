@@ -40,6 +40,10 @@ shows or hides that layer's fill on the cells, the small square shows the colour
 take the same palette colours as every other layer, so two of them are easy to tell apart on the canvas — and
 the row's right-click menu offers **Layer color…**, **Enable / Disable marking** and **Delete**.
 
+**Delete** works on any layer, the first included, as long as another layer is left — a Test Grid always keeps
+at least one. The layers that remain are renumbered from Layer 1, so the labels' `L1`, `L2` prefixes follow the
+new order. A deleted Test Grid layer is not brought back by Undo.
+
 Next to **Speed**, **Power**, **Frequency**, **Q-Pulse**, and **Passes** sits an **axis selector** (Q-Pulse only
 while **Enable pulse width** is on in [Laser Setup](hardware-setup.md#fiber-pulse-settings); a Q-Pulse sweep saved
 in a grid waits, unused, while it is off):
