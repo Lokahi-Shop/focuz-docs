@@ -16,8 +16,8 @@ software updates. Everything lives under the **License** menu.
 - **Connects only for a few clear reasons.** FocuZ contacts the internet for licensing actions you
   start — activating, deactivating, renewing, or redeeming a code — for **update checks** (by
   default each time FocuZ starts; every check also confirms your license — change it under
-  **License ▸ Software Updates**), and for a one-time verification of your trial or license. Apart
-  from these, it never contacts us on its own. See [When FocuZ connects](#when-focuz-connects-to-the-internet).
+  **License ▸ Software Updates**), and for a one-time verification of your trial or license (needed once more after an update
+  that changes how licenses are verified). Apart from these, it never contacts us on its own. See [When FocuZ connects](#when-focuz-connects-to-the-internet).
 
 ## Trial
 
@@ -25,7 +25,8 @@ FocuZ runs as a **30-day trial** with full functionality so you can evaluate it 
 activating. No license key is needed. The 30 days count from the first time you start FocuZ on
 that computer; marking and tracing become available once the trial is registered, which happens
 **once**, the first time FocuZ can reach the internet — after that it needs no connection to run
-(update checks, when on, also confirm the trial). A trial is available once per computer;
+(update checks, when on, also confirm the trial; see
+[After an update](#after-an-update-one-more-verification) for the one exception). A trial is available once per computer;
 reinstalling doesn't restart it.
 
 When the trial ends, **marking and tracing turn off** until you activate a license:
@@ -44,7 +45,8 @@ the internet and click Run or Trace again, or use **Check for Updates** on the L
 
 !!! tip "Run or Trace says it's locked?"
     The message tells you why. If it asks you to connect, make sure the computer is online and
-    click Run or Trace again — verification happens automatically and is only needed once.
+    click Run or Trace again — verification happens automatically and is only needed once
+    (and once more after an update that changes how licenses are verified).
 
 ## Buying a license
 
@@ -68,7 +70,8 @@ Open the **License** panel:
 
 1. Enter the **license key** from your purchase email and your email address, then click
    **Activate**. Activation needs a one-time internet connection; after that, FocuZ needs no
-   connection to run (update checks, when on, also refresh your license).
+   connection to run (update checks, when on, also refresh your license). The one exception is
+   described under [After an update](#after-an-update-one-more-verification).
 2. Reinstalling FocuZ — or using a second Windows account on the same computer — **reuses**
    that computer's activation; it does not consume another one.
 3. Activating a different license key on a computer automatically releases that computer's
@@ -146,9 +149,10 @@ usage data or telemetry:
 - **One-time verification** — registering your trial sends only the non-reversible hardware
   identifier (and the date your trial began on this computer, if known); during the trial, an
   update check also confirms the trial with that same identifier. Verifying a license on a
-  computer where it isn't verified yet sends the same identifiers as activation. Until it
-  succeeds, FocuZ retries at start-up and when you click Run or Trace; once verified, it never
-  repeats. Moving an activation to new hardware also sends the identifier earlier FocuZ versions
+  computer where it isn't verified yet sends the same identifiers as activation. The same
+  verification runs once more after you install an update that changes how licenses are verified.
+  Until it succeeds, FocuZ retries at start-up and when you click Run or Trace; once verified, it
+  does not repeat unless such an update is installed. Moving an activation to new hardware also sends the identifier earlier FocuZ versions
   used and your previous license record, so the activation moves instead of using another seat.
 - **Update-period dates** *(licensed computers only, when needed)* — if your license's
   update-period dates weren't available yet, FocuZ retries fetching them at start-up; and when a
@@ -165,9 +169,24 @@ That's the whole list. Logs stay on your computer unless you choose to share the
 and no personal data is sold or shared for marketing. The full wording lives in the EULA's Data
 Collection section (below).
 
+## After an update: one more verification
+
+Some updates change how FocuZ verifies licenses. The first time you start such a version, your
+license or trial shows as not yet verified, and Run and Trace wait until FocuZ has reached the
+license server **once**. Connect the computer to the internet and start FocuZ, or click Run or
+Trace again; it happens on its own and your activation carries over — nothing to re-enter and no
+extra seat is used. After that, FocuZ runs offline as before.
+
+!!! note "FocuZ 26.11 and earlier: update before February 1, 2027"
+    From **February 1, 2027**, activating a license, starting a trial and redeeming a code need a
+    FocuZ version released after 26.11. A copy of 26.11 or earlier that is already activated keeps
+    running; it is asked to update the next time it needs the license server. Update from the
+    **License** panel (**Check for Updates**) while online and your license carries over.
+
 ## Offline licensing and custom solutions
 
-FocuZ needs an internet connection **once** — to register your trial or verify your license — and
+FocuZ needs an internet connection **once** — to register your trial or verify your license, and
+once more after an update that changes how licenses are verified — and
 otherwise only for the update checks described above. If your setup can't connect at all (an
 air-gapped shop, a strict security policy), you need licensing without any online contact, or you
 have another need FocuZ doesn't cover out of the box, email **info@lokahi.shop**. These are handled
