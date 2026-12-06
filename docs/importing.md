@@ -209,6 +209,14 @@ model into layers for marking.
     **0.01 mm** of the true surface, the same curve tolerance 2D arcs use, so a STEP circle and an SVG
     circle of the same size mark the same.
 
+!!! tip "Lay the model flat (Z up)"
+    FocuZ looks at a model from above, along Z, and imports it turned the way the file has it. Many
+    sculpting and AI model tools save with Y up, so a coin or relief can arrive standing on its edge. Seen
+    edge-on, all of its detail stacks up, and the loading bar can run far longer — most of all in **3D Cut**
+    and **3D Shadow**. If a model comes in standing up, rotate it so its face points up along Z (see
+    [Rotating](canvas.md#rotating)), or save it Z-up from your modeling tool. It is also the pose you
+    want for marking.
+
 How slices are marked (Z order, per-slice sublayers) is covered in
 [Marking & Tracing](marking-tracing.md#3d-slice-marking).
 
