@@ -49,6 +49,10 @@ distortion, and remembers settings per lens:
     every mark, so a wrong one makes everything the wrong *size*. **From device markcfg7** is the
     quickest way to get it right, because it brings in the field size and the scale together.
 
+    **Run and Trace need a field size for the lens in use.** If the lens has none of its own (no typed or
+    imported field size and no `.cor` file), FocuZ shows **Field size not set** and offers to open
+    **Lens Corrections** instead of starting. Set it, then press Run or Trace again.
+
 !!! tip "See your changes live, then Save or Cancel"
     Start a red-light **Trace** before opening Corrections and it keeps running while you edit. Each
     value you change turns the box **red** until you leave it (Tab, click elsewhere, or Enter); then
