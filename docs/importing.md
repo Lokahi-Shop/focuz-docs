@@ -209,6 +209,10 @@ model into layers for marking.
     **0.01 mm** of the true surface, the same curve tolerance 2D arcs use, so a STEP circle and an SVG
     circle of the same size mark the same.
 
+!!! tip "Import with Z up"
+    To reduce import loading times, import your models already rotated so Z is up. It matters most in
+    **3D Cut** and **3D Shadow**.
+
 How slices are marked (Z order, per-slice sublayers) is covered in
 [Marking & Tracing](marking-tracing.md#3d-slice-marking).
 
