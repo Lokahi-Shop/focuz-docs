@@ -82,7 +82,16 @@ setting and the value to type in the Terminal.
 
 ## Licensing
 
-Activation or renewal trouble: see [Updates & Licensing](updates-licensing.md). A computer that can never
+Activation or renewal trouble: see [Updates & Licensing](updates-licensing.md).
+
+**After an update, Run or Trace says the license needs verifying.** Some updates change how licenses
+are verified. Connect the computer to the internet once and click Run or Trace again; see
+[After an update](updates-licensing.md#after-an-update-one-more-verification).
+
+**"This version of FocuZ can no longer be licensed."** FocuZ 26.11 and earlier cannot activate, start
+a trial or redeem a code from February 1, 2027. Update FocuZ (**Check for Updates** on the License
+panel), then try again; your license carries over.
+ A computer that can never
 connect to the internet: see [Offline licensing and custom solutions](updates-licensing.md#offline-licensing-and-custom-solutions)
 — email **info@lokahi.shop**.
 
