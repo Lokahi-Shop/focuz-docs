@@ -51,6 +51,9 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
+extra_css:
+  - stylesheets/extra.css
+
 extra:
   social:
     - icon: fontawesome/solid/globe
@@ -93,3 +96,4 @@ nav:
   - Troubleshooting & FAQ: troubleshooting.md
   - Reference: reference.md
   - Support: support.md
+  - "Lokahi Shop (lokahi.shop)": https://lokahi.shop/

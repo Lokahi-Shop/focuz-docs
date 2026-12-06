@@ -1,0 +1,22 @@
+/* The "Get FocuZ" link in the top bar (overrides/partials/header.html). */
+.md-header__store {
+  flex-shrink: 0;
+  margin: 0 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: inherit;
+}
+.md-header__store:hover,
+.md-header__store:focus-visible {
+  background-color: var(--md-primary-bg-color);
+  color: var(--md-primary-fg-color);
+}
+/* Narrow screens: the short label only, so the title and search still fit. */
+@media screen and (max-width: 44.9375em) {
+  .md-header__store-site { display: none; }
+}
