@@ -209,6 +209,29 @@ model into layers for marking.
     **0.01 mm** of the true surface, the same curve tolerance 2D arcs use, so a STEP circle and an SVG
     circle of the same size mark the same.
 
+### Cutting a model (Edit Model)
+
+Right-click a 3D model in the layer tree and choose **Edit Model…** to cut it with two planes, the same way a
+depth map is cut. It works in 3D Slice, 3D Cut and 3D Shadow layers.
+
+- **Low** rises from the bottom: everything below it is cut away. Use it to remove a base plate, for example,
+  so the layer only marks the relief above it.
+- **High** drops from the top: everything above it is cut off, leaving a flat top.
+- Drag the two handles on the slider, or type a height in mm in the **Low** and **High** boxes. Heights are
+  measured from the model's lowest point. The backdrop of the slider shows where the model's surface is, which
+  makes a flat base easy to find.
+- The planes are **level with the bed**, however the model is turned.
+- What is kept **does not move**. After cutting from the bottom, the model's new base sits above where the old
+  one was; move it down with **Location Z** if you want it on Z 0.
+- Cutting from the top lowers the top, so a 3D Slice layer gets fewer slices of the same thickness. Cutting from
+  the bottom leaves the slice count as it is.
+- **Reset** brings the whole model back. **OK** keeps the cut as one step you can undo with `Ctrl+Z`;
+  **Cancel** or `Esc` puts the model back as it was.
+
+The whole model is kept in the project, so you can open **Edit Model…** again later and move the planes or take
+the cut away. If you turn the model after cutting it, the cut turns with it; the next time you move a handle,
+the whole model is cut again, level with the bed as it sits then.
+
 How slices are marked (Z order, per-slice sublayers) is covered in
 [Marking & Tracing](marking-tracing.md#3d-slice-marking).
 
