@@ -63,6 +63,9 @@ which boundaries mark:
 other fill the band's passes have no inside-out sequence to reverse, so the control is hidden and
 has no effect.
 
+A **Contour** band also has the fill's **Style** choice: **Rings**, or **Continuous** with **Ramp** and
+**Shift**, which marks the band's rings as one path. See [Contour style](sequencer.md#contour-style).
+
 ## Holding tabs
 
 Cutting a shape free means it drops the moment the last pass completes. **Tabs** leave small uncut
