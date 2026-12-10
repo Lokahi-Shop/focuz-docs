@@ -263,6 +263,20 @@ from the outer edge, one stepping out from the hole), and a shape with a narrow 
 per side. Each nest is one path, finished before the next starts. **Direction** sets which end a path starts
 from.
 
+### Contour direction
+
+**Direction** sets where the rings start and which way they step:
+
+- **Center Out** — rings step in from every edge of the shape and are marked from the middle outward.
+- **ID/OD to Center** — the same rings, marked from the edges toward the middle.
+- **ID Out** — rings start on the shape's inner edge (its hole) and step outward only.
+- **OD In** — rings start on the outer edge and step inward only.
+
+On a ring-shaped area such as a cut-out band, the first two give two nests that meet in the middle, and the
+last two give a single nest across the whole band. With **ID Out** and **OD In**, rings that reach the far
+edge are trimmed to fit, so turn **Outline** on if that edge needs a full lap. A shape with no hole has no
+inner edge: there **ID Out** behaves as **Center Out** and **OD In** as **ID/OD to Center**.
+
 ### Where a line fill starts
 
 The **Angle** also decides where a line fill begins and which way it travels. Each line runs in the angle's
