@@ -6,13 +6,14 @@ FocuZ imports both 2D art and full 3D models. 3D models are sliced into layers f
 
 | Kind | Formats | Notes |
 |---|---|---|
-| 2D vector | **SVG, DXF, AI, EPS, PDF** | Lines/curves to mark or fill. |
+| 2D vector | **SVG, DXF, AI, EPS, PDF** | Lines/curves to mark or fill. EPS means an EPS saved by Illustrator. See [What is not imported](#what-is-not-imported). |
 | 3D solid | **STEP / STP** | True solids (via the built-in 3D engine). Imports at the model's exact size; curves come in to within 0.01 mm. |
 | 3D mesh | **STL, OBJ, 3MF** | Triangle meshes. |
 | Depth map | **PNG, TIFF, JPG, BMP, GIF, EXR, PFM** (WebP, HEIC with the Windows codec) | A grayscale height image, turned into a 3D model in 3D actions. See [Depth Maps](depth-maps.md). |
 
 Text and placed images inside a 2D file are not imported — see
-[Text and images](#text-and-images).
+[Text and images](#text-and-images). Each 2D format also has things it does not bring in — see
+[What is not imported](#what-is-not-imported).
 
 A layer takes the files that match its action: 2D actions import 2D art, 3D actions (3D Slice, 3D Cut, 3D Shadow)
 import 3D models. Picking the other kind (for example with **All Files** in the file dialog) shows a message and
@@ -106,12 +107,19 @@ images were left out.
 ### Saving AI, PDF and EPS files
 
 - **AI and PDF** — FocuZ reads the art from the file's page, with its layers. Save with **Create PDF Compatible
-  File** turned on (Illustrator's default): a file saved without it holds no readable art, and FocuZ tells you to
-  save it again. **Use Compression** and **Embed ICC Profiles** can be on or off.
+  File** turned on (Illustrator's default, in the options that follow **Save As**): a file saved without it holds
+  no readable art, and FocuZ tells you to save it again. **Use Compression** and **Embed ICC Profiles** can be on
+  or off.
+- **What an AI file's page carries** — its **top-level layers**, by name, and whether each is hidden. It does not
+  carry sublayers as layers of their own, object names, or anything that was hidden inside a visible layer. To
+  keep art separate in FocuZ, put it on its own top-level layer before saving.
 - **Illustrator 8** files import with their layers.
-- **EPS** files import as one flat set of art.
+- **EPS** files import as one flat set of art. EPS import is built for files **saved by Illustrator**. An EPS
+  written by another program may import only in part, or not at all — save it as SVG, DXF or PDF instead.
 - A shape that has both a fill and a stroke imports as **one** object.
 - A password-protected PDF cannot be read.
+- A PDF whose page is stored with **LZW** or **run-length** compression (some older exporters) cannot be read.
+  Re-save it from a current program.
 
 ### Flatten before export
 
@@ -125,6 +133,30 @@ needs:
 
 Files saved as **Illustrator 8** (the version EZCad2 requires) are largely flattened by the
 save-down itself, which is why EZCad2-era art usually imports cleanly.
+
+### What is not imported
+
+FocuZ brings in **paths**. These are left out, whatever the format:
+
+| Left out | What to do |
+|---|---|
+| **Text** that is still bound to a font | [Convert it to outlines](#convert-text-to-outlines). |
+| **Placed images** | Trace them to paths in your design tool. |
+| **Clipping masks** — FocuZ does not crop art to a mask, so clipped art comes in **whole** (an SVG `clipPath` or `mask`, a clip in an AI / PDF / EPS) | [Flatten](#flatten-before-export) before saving. |
+| **Patterns, markers, gradients and effects** | Expand them to paths before saving. |
+| **Line weight and color** as an appearance — a path marks as a line, whatever its stroke width | Outline the stroke if the width matters. |
+
+And by format:
+
+- **SVG** — a `symbol` is imported only where a `use` places it.
+- **DXF** — read as a text (ASCII) DXF; a **binary DXF** or a **DWG** has to be saved as text DXF first. Lines,
+  circles, arcs, ellipses, polylines, splines and block references import. **Hatches, solid fills,
+  dimensions, leaders and points** do not, and neither does text. External references and paper-space entities are
+  skipped, as described under [Curves come in as drawn](#curves-come-in-as-drawn).
+- **EPS** — files saved by Illustrator; see [Saving AI, PDF and EPS files](#saving-ai-pdf-and-eps-files).
+
+The log records text, images, paths beyond the artboard, external references and paper-space entities that
+were left out. DXF hatches, solid fills, dimensions, leaders and points are skipped without a note.
 
 ### Artboards
 
@@ -206,8 +238,9 @@ model into layers for marking.
 !!! note "STEP size and curves"
     A STEP model imports at its **exact** size — the Size fields show the model's true dimensions (a 49 mm
     disc reads 49, not the width of the polygon that draws it). Its curved faces come in to within
-    **0.01 mm** of the true surface, the same curve tolerance 2D arcs use, so a STEP circle and an SVG
-    circle of the same size mark the same.
+    **0.01 mm** of the true surface. That matches the default **Curve Tolerance** 2D arcs use, so at the
+    default a STEP circle and an SVG circle of the same size mark the same. The 0.01 mm for STEP is fixed;
+    it does not follow a changed Curve Tolerance.
 
 How slices are marked (Z order, per-slice sublayers) is covered in
 [Marking & Tracing](marking-tracing.md#3d-slice-marking).
