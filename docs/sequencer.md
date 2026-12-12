@@ -253,8 +253,8 @@ A **Contour** fill has a **Style**:
 With **Continuous**, two more settings appear:
 
 - **Ramp** — how much of a lap is spent crossing to the next ring. 0 % is a straight step, a larger value
-  slides across gradually, and 100 % is a true spiral (the panel then reads **Spiral**). The first and last
-  rings are always complete, so both edges of the fill are closed loops.
+  slides across gradually, and 100 % is a true spiral (the panel then reads **Spiral**). A new layer starts
+  at 100 %. The first and last rings are always complete, so both edges of the fill are closed loops.
 - **Shift** — moves the crossing that far round on every ring, so the crossings do not line up. Each lap
   gets longer by the same amount, so a shift adds a little fill.
 
