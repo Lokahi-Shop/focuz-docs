@@ -242,6 +242,41 @@ Pick a **fill** to engrave a filled area (leave it off to mark just the outline)
 Common controls: **Spacing** and **Angle** for line fills, **Auto Rotate** (+ **Step**) to turn the fill
 angle each pass, and **Center** (where the rings start, as a % of the spacing) for **Contour**.
 
+### Contour style
+
+A **Contour** fill has a **Style**:
+
+- **Rings** — each ring is its own closed loop. The laser turns off and moves to the next ring.
+- **Continuous** — the rings of one nest are joined into a single path, so the laser stays on from the
+  first ring to the last.
+
+With **Continuous**, two more settings appear:
+
+- **Ramp** — how much of a lap is spent crossing to the next ring. 0 % is a straight step, a larger value
+  slides across gradually, and 100 % is a true spiral (the panel then reads **Spiral**). The first and last
+  rings are always complete, so both edges of the fill are closed loops.
+- **Shift** — moves the crossing that far round on every ring, so the crossings do not line up. Each lap
+  gets longer by the same amount, so a shift adds a little fill.
+
+Only rings that sit one inside the next can be joined. A shape with a hole has two nests (one stepping in
+from the outer edge, one stepping out from the hole), and a shape with a narrow waist splits into one nest
+per side. Each nest is one path, finished before the next starts. **Direction** sets which end a path starts
+from.
+
+### Contour direction
+
+**Direction** sets where the rings start and which way they step:
+
+- **Center Out** — rings step in from every edge of the shape and are marked from the middle outward.
+- **ID/OD to Center** — the same rings, marked from the edges toward the middle.
+- **ID Out** — rings start on the shape's inner edge (its hole) and step outward only.
+- **OD In** — rings start on the outer edge and step inward only.
+
+On a ring-shaped area such as a cut-out band, the first two give two nests that meet in the middle, and the
+last two give a single nest across the whole band. With **ID Out** and **OD In**, rings that reach the far
+edge are trimmed to fit, so turn **Outline** on if that edge needs a full lap. A shape with no hole has no
+inner edge: there **ID Out** behaves as **Center Out** and **OD In** as **ID/OD to Center**.
+
 ### Where a line fill starts
 
 The **Angle** also decides where a line fill begins and which way it travels. Each line runs in the angle's
