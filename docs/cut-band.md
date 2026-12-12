@@ -13,6 +13,14 @@ Three places use it:
 The controls below are the same in all three; only holding tabs are exclusive to the 2D Cut and
 3D Cut *actions*.
 
+## Cutting around a model's Hull
+
+A **2D Cut** layer's **Content** row has a **Hull** button beside **Import**, **Circle** and **Square**. It
+lists every layer in the project that has a **Hull** perimeter. Pick one and its outline is added to the
+2D Cut layer as art, in the same place on the workspace, ready to be cut around.
+
+It is a copy: if the model or its Hull changes later, delete the copy and add it again.
+
 ## Where the band sits
 
 Two values place it, both in the **Fill** section at the top:
