@@ -57,6 +57,8 @@ so a stray key can't start a run or bring up the pause prompt.
 - **Device must be configured** (a `markcfg7` imported) or Run is blocked — see
   [First-run setup](getting-started/first-run.md).
 - If an axis that needs homing isn't homed, a prompt offers to **home + run** or **run anyway** (see below).
+- To start a job partway — after a stop, a power loss, or from a slice you choose — add a
+  [Resume Job](resume-job.md) action.
 - A **safety confirmation** is the last step before the laser fires. Click **Run Sequence** to go ahead, or
   press **Esc** (or close the window) to cancel. It deliberately doesn't accept **Enter** — starting a job
   takes a click, so a stray keypress can't fire the laser.
@@ -94,6 +96,9 @@ for you (a manual focus prompt, a pause) never counts. The time starts from the 
 shows beside Add Action and counts down the **whole job**, correcting itself as each action runs (time spent
 paused doesn't count against it; the Sequencer's time is hidden while a job runs). When the job ends the bar stays, showing **Complete · 0:00/17:46** — time remaining / how long it
 actually took — or where it was stopped. Click the **×** at its right end to close it.
+
+The log lists each completed slice and pass with its Z values, and the Pause, Stop and Cancel lines name the
+last one — see [Resume Job ▸ The log](resume-job.md#the-log).
 
 ## 3D slice marking
 
