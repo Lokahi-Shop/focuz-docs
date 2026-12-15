@@ -200,7 +200,13 @@ row to move, copy or delete it. Two things decide what you see and what marks:
 | Disabled | Either | Hidden — gray in the tree | No |
 
 The small square beside a layer or sublayer shows or hides its **fill** preview — it is drawn in that fill's
-own colour, filled while the preview is shown and hollow while it is hidden.
+own colour, filled while the preview is shown and hollow while it is hidden. A **Cut** sublayer always has
+this square, on 3D layers too: it shows or hides the cut band. Hiding the layer's perimeter with its eye leaves
+the band on the canvas, so you can look at the band on its own.
+
+A layer's eye takes its sublayers with it: closing it turns every sublayer's square off, and opening it turns
+them all back on. The same happens when the eye closes because the last row under the layer was hidden, and
+when it opens again. Clicking a sublayer's own square changes that sublayer only.
 
 ### Deleting
 
