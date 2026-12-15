@@ -204,6 +204,9 @@ own colour, filled while the preview is shown and hollow while it is hidden. A *
 this square, on 3D layers too: it shows or hides the cut band. Hiding the layer's perimeter with its eye leaves
 the band on the canvas, so you can look at the band on its own.
 
+A layer's eye takes its sublayers with it: closing it turns every sublayer's square off, and opening it turns
+them all back on. Clicking a sublayer's own square changes that sublayer only.
+
 ### Deleting
 
 Right-click any row and choose **Delete**: an object, an import, a border, a sublayer, a layer, a group or a
