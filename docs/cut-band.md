@@ -36,7 +36,9 @@ The **Fill** dropdown picks the toolpath that covers the band. Every normal fill
 plus one that only exists here:
 
 - **Contour** — concentric rings following the band's shape. The usual choice for cutting: each
-  ring is a continuous pass along the cut.
+  ring is a continuous pass along the cut. The band's rings and edge outlines get the polygon delay at corners
+  only, so the cut is even along curves
+  ([details](hardware-setup.md#polygon-delay-on-contour-fills-corners-only)).
 - **Wobble** — circles marched along the band's centreline, sized to touch both edges. Only offered
   once **Distance** is non-zero, since it needs a band to size itself against.
 - **Unidirectional / Bidirectional / Cross / Snake / Hilbert Curve / Thatch** — the standard fills,
