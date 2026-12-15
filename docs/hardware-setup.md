@@ -68,8 +68,14 @@ lens you're configuring.
 
 The full device configuration screen, on two tabs. **Laser** holds **Configuration** (what the machine is)
 and **Timing Defaults** (this machine's default delay and jump values). **Axis** holds the motorized-axis
-settings: Enable X / Y / Z and the positioning mode a run leaves the motion controller in (Absolute, G90, is the
-default and the recommended choice).
+settings: Enable X / Y / Z, the positioning mode a run leaves the motion controller in (Absolute, G90, is the
+default and the recommended choice), and the **Z Safe Position**.
+
+**Z Safe Position (MPos, mm)** is a machine height at which X and Y can travel clear of the part and any fixture.
+It starts at **−1 mm** — or at the height homing parks Z, when that is lower — and can never be set above that
+park height. FocuZ uses it in two places: a new **Go to Position** action's **Raise Z first** starts at it, and a
+[Resume Job](resume-job.md) raises Z to it before moving X or Y back to a recorded position. Set it lower if your
+lens or fixture needs less clearance than the top of the travel.
 
 !!! note "Save or Cancel"
     Nothing you change here is kept until you press **Save** — not the boxes, the galvo and mirror choices,

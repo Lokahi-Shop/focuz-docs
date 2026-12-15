@@ -8,6 +8,8 @@ From the **File** menu:
 
 - **New** (`Ctrl+N`), **Open** (`Ctrl+O`), **Save** (`Ctrl+S`), **Save As** (`Ctrl+Shift+S`).
 - **Recent Files** — quick access to recent projects (with a *Clear Recents* option).
+- **Open backup jobs** — the copies FocuZ keeps when Run is pressed on a job with unsaved changes; see
+  [Job backups](resume-job.md#job-backups).
 - FocuZ prompts you to save **unsaved changes** before closing or opening another project.
 
 A `.focuz` project stores your sequence — groups, layers, sublayers, actions, and their parameters.
@@ -80,7 +82,7 @@ deleting actions/layers/sublayers, parameter changes, object transforms, and arr
 
 ## Preferences (Edit ▸ Preferences)
 
-The dialog has three tabs; **OK** saves all of them at once.
+The dialog has four tabs; **OK** saves all of them at once.
 
 **General**
 
@@ -127,6 +129,18 @@ The dialog has three tabs; **OK** saves all of them at once.
   in and the edges come back. The view updates as soon as you let go of the slider; **Cancel** puts the previous
   setting back. On a very detailed model seen from far away every edge is tiny, so levels 1–8 only look different
   once you zoom in.
+
+**Resume**
+
+- **Interrupted step** — what a new [Resume Job](resume-job.md) action does with a step the run stopped in the
+  middle of: **Mark the interrupted step again** (the default) or **Start at the step after it**. It can still be
+  changed on the action.
+- **Job backups ▸ Back up the job at Run when it has unsaved changes** — on by default. The backup is what a
+  resume opens after a power loss, and it can be opened from **File ▸ Open backup jobs**. Off, Run starts sooner on
+  a large job, and a job that was not saved cannot be resumed from its record.
+- **Keep the last** — how many runs to keep, 1 to 20 (default 5). A run that did not finish is kept until it is
+  resumed or dismissed.
+- The space the backups use, and **Clear backups** — it asks first when a run that did not finish is among them.
 
 The motion controller's **After a run, set positioning mode (G90/G91)** setting is in **Device ▸ Laser Setup**, under
 **Motorized Axis (FocuZ controlled)** — see [Distance mode](jog-terminal.md#distance-mode-g90-g91).
