@@ -33,8 +33,9 @@ of the job:
 - it sits in its own card **above** the action list, and there is only ever one;
 - it runs nothing itself — it tells **Run** where to begin;
 - it is **never saved** with the project, copied, or stored in the Library;
-- it **removes itself** when the run it started completes. If that run stops again, it stays and points at the
-  new stopping place;
+- it **removes itself** when the run it started completes. To keep it, untick **Delete this action when the job
+  completes** on the card; it then stays at the same start position, and FocuZ remembers the choice. If the run
+  stops again, it stays and points at the new stopping place;
 - **Delete** on the card removes it — delete it to run the whole job.
 
 When a run did not finish (FocuZ or the PC stopped, or a controller dropped out), a one-line bar appears above
