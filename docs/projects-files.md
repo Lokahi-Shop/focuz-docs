@@ -6,7 +6,8 @@ Save and reopen your work as **`.focuz`** project files, and set editor preferen
 
 From the **File** menu:
 
-- **New** (`Ctrl+N`), **Open** (`Ctrl+O`), **Save** (`Ctrl+S`), **Save As** (`Ctrl+Shift+S`).
+- **New** (`Ctrl+N`), **Open** (`Ctrl+O`), **Save** (`Ctrl+S`), **Save As** (`Ctrl+Shift+S`). A large project takes a
+  moment to save: the loading bar at the canvas's top right fills while it is written, and clicks wait until it is done.
 - **Recent Files** — quick access to recent projects (with a *Clear Recents* option).
 - FocuZ prompts you to save **unsaved changes** before closing or opening another project.
 
