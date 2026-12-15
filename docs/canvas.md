@@ -205,7 +205,8 @@ this square, on 3D layers too: it shows or hides the cut band. Hiding the layer'
 the band on the canvas, so you can look at the band on its own.
 
 A layer's eye takes its sublayers with it: closing it turns every sublayer's square off, and opening it turns
-them all back on. Clicking a sublayer's own square changes that sublayer only.
+them all back on. The same happens when the eye closes because the last row under the layer was hidden, and
+when it opens again. Clicking a sublayer's own square changes that sublayer only.
 
 ### Deleting
 
