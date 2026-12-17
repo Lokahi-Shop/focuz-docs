@@ -31,6 +31,8 @@ Every mode includes **cut sublayers**: the trace draws the cut band itself, so a
 
 Start Trace, confirm on the part, then stop it. Trace needs the controller connected.
 
+If the laser controller stops taking a trace, FocuZ ends the trace and tells you. Turn the laser controller off and on, then trace again.
+
 ### Tracing a rotary job
 
 On a rotary action the trace follows the **splits**, not the flat artwork:
