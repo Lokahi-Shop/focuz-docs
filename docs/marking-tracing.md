@@ -54,6 +54,10 @@ Press **Run** to execute the sequence top to bottom. While running, **Run** beco
 **Pause / Resume** or **Cancel**. The button responds to a mouse click only — Space or Enter never presses it,
 so a stray key can't start a run or bring up the pause prompt.
 
+A mark of any size runs as **one continuous pass**: FocuZ feeds the laser controller steadily while it marks,
+so a large fill or a dense cut has no pauses partway through. If the PC is busy for a moment, the laser waits
+with its beam off and carries on from where it stopped.
+
 - **Device must be configured** (a `markcfg7` imported) or Run is blocked — see
   [First-run setup](getting-started/first-run.md).
 - If an axis that needs homing isn't homed, a prompt offers to **home + run** or **run anyway** (see below).
