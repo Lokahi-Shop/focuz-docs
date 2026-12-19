@@ -85,6 +85,7 @@ default and the recommended choice).
     | Freq Min / Max | 1 – 9999 kHz |
     | Curve Tolerance | 0.001 – 1 mm |
     | Closed Path Tolerance | 0 – 1 mm |
+    | Contour Thinning | 0 – 0.05 mm (0 = off) |
     | Open MO Delay | 0 – 10000 ms |
     | Delay On / Off / End / Polygon | 0 – 65535 µs |
     | Jump Speed | 1 – 20000 mm/s |
@@ -138,6 +139,44 @@ offered at all is the **Enable pulse width** switch under [Fiber pulse settings]
   typical beam width; loosening it produces fewer points and faster marking.
 - **Closed-path tolerance (mm)** — how close endpoints must be for a path to count as closed (affects
   fills).
+- **Contour thinning (mm)** — removes the points a contour lap does not need. See
+  [Contour thinning](#contour-thinning) below.
+
+#### Contour thinning
+
+A **Contour** fill, and the Contour laps of a [cut band](cut-band.md), are built by stepping the shape's outline
+inward or outward one line spacing at a time. Every lap inherits the outline's points, so a detailed outline, such
+as a **Hull** perimeter traced from a 3D model, gives laps with thousands of points each, far more than the shape
+needs.
+
+Those extra points cost time. The laser board waits for the layer's **polygon delay** at each point along a
+path, so a lap with ten times the points it needs spends most of its time waiting. A very dense pass is also
+sent to the board in more than one piece, with a pause between the pieces.
+
+**Contour Thinning** drops the points a lap can do without. The value is the most any part of a lap may move
+from the line it was built on.
+
+- **What it changes:** the laps of a Contour fill on any layer or sublayer, and the Contour laps inside a cut
+  band.
+- **What it leaves alone:** a cut band's own ID and OD outlines, every other fill, the outlines of your art, and
+  holding tabs.
+- **Corners stay:** the tip of a real corner is always kept, so corners do not move or round off. The start and
+  end of every path are kept too.
+- **Fine fills are protected:** whatever the setting, the value in use is never more than a quarter of that
+  fill's line spacing.
+- **0 turns it off**, and laps mark with every point they were built with.
+
+**Recommended** beside the box is one fifth of your **Curve Tolerance**: 0.002 mm at the default 0.010 mm, or
+0.004 mm at 0.020 mm. Curve Tolerance is how far you already let a line sit from a true curve, and thinning adds
+to it, so a fifth keeps the total close to what you chose. A new setup starts at the recommended value. The note
+turns amber when the box holds a different value, and it never changes the box for you.
+
+Raise the value if a dense contour pass is still slow or still pauses partway through. Lower it, or set 0, if
+you want every lap exactly as built.
+
+!!! note "Thinning changes how much energy a dense lap gets"
+    The laser stays on during the polygon delay, so a lap with fewer points spends less time dwelling. If you
+    measured depth per pass on a contour cut before changing this setting, measure it again afterward.
 
 #### Fiber pulse settings
 

@@ -203,7 +203,9 @@ Listed in the order you'd normally work through them:
   time is ready. A **+** after the time means the job also has steps of unknown length (GRBL commands, returns, homing,
   pauses, delays, or a Terminal sublayer that runs). A **?** means part of the job couldn't be worked out. No time shows when the sequence has a
   rotary action, a Z Focal Distance test, a Goto loop or an Axis Jog. A Test Grid is timed from its cells as
-  shown on the canvas.
+  shown on the canvas. The time includes each layer's **polygon delay** at every point along a path, so a
+  path with many points, such as a dense Contour lap, shows the time it really takes
+  (see [Contour thinning](hardware-setup.md#contour-thinning)).
 - Each slot starts on the **Select Action** chooser — pick a type from the picker to configure it.
 - Once a real type is picked, the slot shows **Delete** and **Duplicate**: Duplicate adds a copy of the action
   (its type, settings and art) after the last action — one **Ctrl+Z** removes it again; Delete removes the action.
