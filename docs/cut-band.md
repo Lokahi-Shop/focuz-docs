@@ -13,6 +13,14 @@ Three places use it:
 The controls below are the same in all three; only holding tabs are exclusive to the 2D Cut and
 3D Cut *actions*.
 
+## Cutting around a model's Hull
+
+A **2D Cut** layer's **Content** row has a **Hull** button beside **Import**, **Circle** and **Square**. It
+lists every layer in the project that has a **Hull** perimeter. Pick one and its outline is added to the
+2D Cut layer as art, in the same place on the workspace, ready to be cut around.
+
+It is a copy: if the model or its Hull changes later, delete the copy and add it again.
+
 ## Where the band sits
 
 Two values place it, both in the **Fill** section at the top:
@@ -57,11 +65,21 @@ which boundaries mark:
 | **OD** | the outer edge only |
 | **Both** | both edges (the default) |
 
-**Direction** sets the order the band marks in — **ID>OD** works from the inner edge outward,
-**OD>ID** from the outer edge inward. This is *radial* ordering, so it appears only when the fill is
-**Contour**: concentric rings are the only fill that is actually arranged inner-to-outer. With any
-other fill the band's passes have no inside-out sequence to reverse, so the control is hidden and
-has no effect.
+**Direction** sets where the band's rings start and the order they mark in. It has the same four
+choices as a [Contour fill](sequencer.md#contour-direction):
+
+- **Center Out** — rings step in from both edges of the band and mark from the middle outward.
+- **ID/OD to Center** — the same rings, marked from the two edges toward the middle.
+- **ID Out** — rings step from the inner edge only and mark outward. This is the default.
+- **OD In** — the same rings as **ID Out**, marked from the outer edge inward.
+
+Bands saved by earlier versions keep their order: **ID>OD** now reads **ID Out** and **OD>ID** reads
+**OD In**. This is *radial* ordering, so it appears only when the fill is **Contour**: concentric rings
+are the only fill that is actually arranged inner-to-outer. With any other fill the control is hidden
+and has no effect.
+
+A **Contour** band also has the fill's **Style** choice: **Rings**, or **Continuous** with **Ramp** and
+**Shift**, which marks the band's rings as one path. See [Contour style](sequencer.md#contour-style).
 
 ## Holding tabs
 

@@ -191,7 +191,8 @@ row to move, copy or delete it. Two things decide what you see and what marks:
   menu tells you when something above it is the reason it stays gray).
 - **The eye** — click it to show or hide an object, an import, or a whole layer on the canvas. The eye
   is for viewing only: something hidden with marking still on **still marks**. A line like that carries
-  a **warning triangle**, so a hidden object never marks by surprise.
+  a **warning triangle**, so a hidden object never marks by surprise. Hiding art or a model also hides
+  what is drawn from it: its fill, and the cut band or cut sublayer band around it.
 
 | Marking | Eye | On the canvas | Marks |
 |---|---|---|---|
