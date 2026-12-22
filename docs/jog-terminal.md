@@ -35,15 +35,23 @@ reopen it from the menu at any time.
 ### Homing
 
 - **Home X / Home Y / Home Z** home each axis independently; **Home All** runs them in sequence.
-- **Home X / Home Y keep the lens out of the way.** With Z enabled, FocuZ first lifts Z to the top of its
-  travel (just below the Z switch — your controller's homing pull-off, `$27Z`) and remembers where it was. If Z
-  isn't homed yet, Z homes first instead — FocuZ tells you, because Z's current position is then lost. Then the
-  axis homes, FocuZ offers to move it to one of your [saved positions](#xy-positioning-saved-positions), and finally asks
-  **Return Z to MPos …?** Answer **No** to leave Z up — homing the other axis right after won't lift or ask
-  again, and offers the Z return at its end. With Z disabled, FocuZ warns you to make sure nothing on Z —
-  especially the lens — is in the way. The **Home** button on the **Homing Required** message (shown when a
-  move or a run needs an axis homed) homes X and Y the same way — X, then Y — and offers the Z return once,
-  at the end.
+- **Home X / Home Y ask what Z should do first**, so the lens stays out of the way. The question depends on Z:
+    - **Z homed and below the top of its travel** (just below the Z switch — your controller's homing pull-off,
+      `$27Z`): **Raise Z, then home X** lifts Z there and remembers where it was; **Home X without raising Z**
+      leaves Z alone. Enter picks the raise.
+    - **Z homed and already at the top:** a plain OK / Cancel — there is nothing to raise.
+    - **Z not homed yet:** **Home Z, then home X** homes Z first (Z's current position is then lost), or
+      **Home X without homing Z**.
+    - **Z can't be raised or homed** (for example its pull-off hasn't been read): FocuZ says why and offers
+      **Home X without raising Z**; Enter cancels.
+    - **Z not enabled:** FocuZ can't move it, so it warns you to make sure nothing on Z — especially the lens — is
+      in the way.
+
+    Then the axis homes, FocuZ offers to move it to one of your [saved positions](#xy-positioning-saved-positions),
+    and — if Z was raised — asks **Return Z to MPos …?** Answer **No** to leave Z up: homing the other axis right
+    after won't lift it again, and offers the Z return at its end. The **Home** button on the **Homing Required**
+    message (shown when a move or a run needs an axis homed) homes X, then Y, behind one OK / Cancel: Z is lifted
+    (or homed) first whenever it can be, and the Z return is offered once, at the end.
 - While a Motion window move (Home X / Y, **Jog to**, **Home + Jog Lens 0**) is running, the jog pad and the lens
   button are locked, and the Terminal only sends real-time keys (`?` `!` `~`) and `$G`. If a move is
   interrupted, FocuZ says so.
