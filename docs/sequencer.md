@@ -71,12 +71,16 @@ Adding an action opens a picker grouped by purpose:
 - **3D Cut** — mark an offset cut band around a 3D model's outline (see [The Cut Band](cut-band.md)).
 - **3D Shadow** — flatten a 3D model to its floor outline and **fill** it like 2D art (see
   [below](#3d-shadow)).
-- **Rotary ›** — one action per rotary fixture, each using its own Rotary Setup profile (see
-  [Rotary Marking](rotary.md#the-2d-rotary-action)): **2D Rotary (Chuck)** and **2D Rotary (Roller)**
+- **BJJCZ Rotary ›** — one action per rotary fixture, each using its own BJJCZ Rotary Settings profile (see
+  [Rotary Marking](rotary.md#the-2d-rotary-action)): **2D BJJCZ Rotary (Chuck)** and **2D BJJCZ Rotary (Roller)**
   mark 2D art wrapped around a cylindrical part, with the job's own part and split settings;
   **2D Grid (Chuck)** marks each split as a checkerboard of cells shared between two layers (see
   [The 2D Grid action](rotary.md#the-2d-grid-action)). A fixture whose profile is disabled in
-  Rotary Setup isn't listed.
+  BJJCZ Rotary Settings isn't listed.
+
+- **FocuZ Rotary ›** — the same actions for a rotary on the motion controller: **2D Rotary A / B** and **2D Grid
+  A / B**. Listed while that driver is ticked as a rotary in Laser Setup ▸ Axis (see
+  [Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller)).
 
 **Sequencer**
 
@@ -138,9 +142,10 @@ board's rotary port.
 - **Axis Jog (FocuZ)** — move an axis as a job step. Pausing the run holds the move and Continue
   finishes it; FocuZ checks the axis arrived before going on.
 - **Rotary Jog (BJJCZ)** — turn the rotary as a job step on your machine's rotary type (shown on
-  the action; its Rotary Setup profile applies): **Rotation (degrees)** or **Distance (mm)** of part
+  the action; its BJJCZ Rotary Settings profile applies): **Rotation (degrees)** or **Distance (mm)** of part
   surface, the direction and the amount. A distance needs the part diameter — on the action, or
-  blank for the profile's default (see [Rotary Jog](rotary.md#rotary-jog)).
+  blank for the profile's default (see [Rotary Jog](rotary.md#rotary-jog)). **Rotary Jog A / B** does the same
+  on a rotary driven by the motion controller.
 - **Return to Start (FocuZ)** — return Z to the machine position it was at when the run started, at the
   feedrate you set (mm/min). X and Y are listed too but can't be ticked yet (they still need testing). The rows
   show each axis's live lens (LPos) and machine (MPos) position, so you can set the action up with no controller

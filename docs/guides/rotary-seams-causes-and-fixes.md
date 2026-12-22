@@ -13,7 +13,7 @@ Each of those has a different cause.
 
 | What you see at the seams | Most likely cause | Fix |
 |---|---|---|
-| The pieces on either side don't belong together — the art looks scrambled | The part turns the **wrong way** | Toggle **Invert direction** in Rotary Setup |
+| The pieces on either side don't belong together — the art looks scrambled | The part turns the **wrong way** | Toggle **Invert direction** in the rotary's settings |
 | A small step along the circumference at every seam, all the same way, and a gap or overlap where the wrap closes | **Part diameter** (or steps per revolution / gear ratio) doesn't match the real part | Measure the part and correct **Part Diameter**; check the motor settings |
 | A sideways shift along the part's length that grows from one end | The rotary axis isn't parallel to the field | Re-square the rotary on the table |
 | The first seam is off but the rest are fine | Gear or chuck backlash | Turn on **Backlash compensation** |

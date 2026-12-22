@@ -148,7 +148,7 @@ they're included when you export or import your settings.
 
 The Motion window's **BJJCZ Rotary** strip jogs the rotary axis (it runs on the laser controller, so
 it's live whenever the laser is connected). It's one line: on the left your rotary type (the fixture chosen in
-[Rotary Setup](rotary.md#rotary-setup)), the live position and the jog angle; in the middle **CCW / CW** to jog by
+[BJJCZ Rotary Settings](rotary.md#bjjcz-rotary-settings)), the live position and the jog angle; in the middle **CCW / CW** to jog by
 that angle; on the right **Set Zero** to define the current position as zero and **Go to Zero** to rotate back to it. To turn the rotary as a step inside a job, use the **Rotary Jog (BJJCZ)** action in
 the Sequencer (see [Rotary Jog](rotary.md#rotary-jog)). See [Rotary Marking](rotary.md).
 
@@ -157,6 +157,14 @@ runs or is paused, and during a **Full** or **Single** red-light trace** — tho
 themselves. **Hull, Perimeter and Area** traces never turn the part, so the strip stays usable
 during them — handy for lining the part up while the outline is shown. The position readout
 updates again when the run or trace ends.
+
+### Rotary A / B
+
+A driver ticked as a rotary in **Laser Setup ▸ Axis** gets its own strip here — **Rotary A** for the Y driver,
+**Rotary B** for the X driver — with the same controls as the BJJCZ strip, in degrees, plus **Home A** / **Home B**
+when a home sensor is fitted. The position shows within one turn, with a **~** while the zero has not been set or
+restored since the controller started. The CCW / CW buttons follow the rotary's **Invert Direction** setting. See
+[Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller).
 
 !!! warning "How jogging really behaves (open-loop)"
     The FocuZ:grbl controller is **open-loop** and **queues** moves:
@@ -175,6 +183,19 @@ status, or switch accessory outputs (below).
 Like Jog, the Terminal is its own window and can stay open beside the canvas. Drag its edges to resize it —
 the output area grows with the window so you can watch a long session, and the command box always stays
 in view along the bottom.
+
+### A driver set as a rotary
+
+While a driver is set as a rotary, the Terminal's top row says so (for example **X = B (rotary, degrees)   Y
+linear**). That driver's word is then in **degrees**, and:
+
+- it has to be **alone on the line** — a line that names a rotary driver and another axis is not sent;
+- `G28` and `G30` are not sent (they move every axis together);
+- **+** may be clockwise on one rotary and counter-clockwise on another — the Terminal does not apply Invert
+  Direction; the Motion window's buttons do;
+- inside a job, turn a rotary with a rotary action or **Rotary Jog A / B**, not with a command line;
+- rotary values typed here (`$100A=…` and the like) are replaced by FocuZ's own the next time it connects, saves
+  Laser Setup or starts a job.
 
 ### Commands FocuZ doesn't send
 

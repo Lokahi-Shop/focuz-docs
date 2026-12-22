@@ -48,7 +48,7 @@ from **Device ▸ Device Setup Wizard**.
    This brings in its field size, correction and work offset. Pick the next lens and repeat.
 
 To change one setting later, you don't need to run the whole wizard again. **Laser Setup**, **Lens
-Corrections**, **Rotary Setup**, **Trace Settings** and **Power Map** in the **Device** menu each have
+Corrections**, **BJJCZ Rotary Settings**, **Trace Settings** and **Power Map** in the **Device** menu each have
 their own **Import markcfg7** button. That's useful for going back to an original setting for one section
 without overwriting the others.
 

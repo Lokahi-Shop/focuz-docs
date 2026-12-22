@@ -8,20 +8,25 @@ the whole design is on the surface.
 Rotary marking always runs through the [**2D Rotary** action](#the-2d-rotary-action) in the
 Sequencer — the action carries the job's part and split values, so nothing has to be switched
 on or off app-wide. The rotary hardware itself (motor, mode, axis) is configured once under
-**Device ▸ Rotary Setup**.
+**Device ▸ BJJCZ Rotary Settings**.
 
 !!! info "Which controller drives the rotary"
     The rotary runs from your BJJCZ laser controller's expansion axis — no extra hardware. It has been
     tested on the Lite boards (**LMCV4-FIBER-M**, **FBLI-B-LV4**), which have a single expansion axis.
     The less common Standard boards (**LMCV4-FIBER**, without the -M), which have two expansion axes, are untested but should work; FocuZ
-    uses only the first axis. A motorized **Z** for focus works through a FocuZ-compatible Z controller
+    uses only the first axis. A rotary can also run from the FocuZ:grbl motion controller's X or Y driver —
+    see [Rotary A / B](#rotary-a-b-on-the-focuzgrbl-controller). A motorized **Z** for focus works through a FocuZ-compatible Z controller
     (FocuZ:grbl, coming soon), not through the standard laser board's own Z axis.
 
-## Rotary Setup
+## BJJCZ Rotary Settings
 
-Rotary Setup keeps **one settings profile per fixture** — **Chuck**, **Roller** and **Turntable** —
-and each rotary action is tied to one of them: **2D Rotary (Chuck)** runs the Chuck profile, **2D
-Rotary (Roller)** the Roller profile. Set each fixture up once; switching fixtures is just picking
+*(Named **Rotary Setup** in earlier versions.)* These are the settings of a rotary on the **laser controller**. A
+rotary on the FocuZ:grbl motion controller has its own page — see
+[Rotary A / B](#rotary-a-b-on-the-focuzgrbl-controller).
+
+BJJCZ Rotary Settings keeps **one settings profile per fixture** — **Chuck**, **Roller** and **Turntable** —
+and each rotary action is tied to one of them: **2D BJJCZ Rotary (Chuck)** runs the Chuck profile, **2D
+BJJCZ Rotary (Roller)** the Roller profile. Set each fixture up once; switching fixtures is just picking
 the matching action. The **Fixture** selector at the top of the dialog chooses which profile the
 page edits — and the fixture selected when you press **Save** becomes **your machine's rotary type**: its
 action is the one offered in the action list, and the Motion window's rotary strip and the Rotary Jog action
@@ -144,7 +149,7 @@ settings on every split would cost a full rest each time.
     or Rotary-panel Repeat.
 
 !!! note "Save or Cancel, and the ranges"
-    Rotary Setup keeps your changes only when you press **Save**; **Cancel** (or Esc, or ✕) leaves every
+    BJJCZ Rotary Settings keeps your changes only when you press **Save**; **Cancel** (or Esc, or ✕) leaves every
     profile as it was. Each box keeps to its range — a value past it changes to the nearest limit on Enter
     or when you leave the box. An **empty box turns red** and **Save** stays unavailable until it is
     filled (the **Default Values** boxes may stay empty — that means no default). **Ramp Min** may not be
@@ -181,22 +186,22 @@ position readout. See [Motion, Homing & Terminal](jog-terminal.md).
 
 **Import Rotary from markcfg7…** pulls rotary parameters from an existing `markcfg7` file, the
 same way as the main [device import](hardware-setup.md). The Device Setup Wizard window
-([first-run setup](getting-started/first-run.md)) offers the same import in its Rotary Setup
+([first-run setup](getting-started/first-run.md)) offers the same import in its BJJCZ Rotary Settings
 section — including reusing the device's own `markcfg7` — so a rotary can be configured during
 first run.
 
 ## The 2D Rotary action
 
-The **2D Rotary (Chuck)** and **2D Rotary (Roller)** actions (Sequencer › Marking › **Rotary**) are
+The **2D BJJCZ Rotary (Chuck)** and **2D BJJCZ Rotary (Roller)** actions (Sequencer › Marking › **BJJCZ Rotary**; named **2D Rotary (Chuck)** / **(Roller)** in earlier versions) are
 a 2D Import that marks through the rotary engine — the only way a job runs on the rotary. Pick
-the one for the fixture on the bench: each runs its own Rotary Setup profile (the chuck action
-uses chuck math, the roller action roller math), and the one for your rotary type (Rotary Setup) is listed. Both carry
+the one for the fixture on the bench: each runs its own BJJCZ Rotary Settings profile (the chuck action
+uses chuck math, the roller action roller math), and the one for your rotary type (BJJCZ Rotary Settings) is listed. Both carry
 the same **Rotary** section above their content:
 
 - **Part Diameter / Max Split Size / Number of Splits / Overlap** — the job's own values, saved
   with the project and set **once for the whole action** in the Rotary section that sits above
   the layers: one part per action, shared by everything the action marks. Values pre-fill from
-  the Rotary Setup defaults when the action is created; fields with no default start blank.
+  the BJJCZ Rotary Settings defaults when the action is created; fields with no default start blank.
   **Diameter, a split, and overlap are required** — the run and trace are blocked, with a message
   naming the missing field, until they're entered (an overlap of 0 counts as entered). Different
   actions (or different projects) can target different parts without touching the device setup.
@@ -241,7 +246,7 @@ the same **Rotary** section above their content:
   on its own, or a **Jog** / **Terminal** that fires once between revolutions. See
   [Sublayers in rotary jobs](#sublayers-in-rotary-jobs).
 
-Rotation axis, mode, motor settings, and the split-quality options still come from Rotary Setup — the
+Rotation axis, mode, motor settings, and the split-quality options still come from BJJCZ Rotary Settings — the
 action carries only the job values. Because rotary is per-action, nothing is left switched on
 afterward — other actions and later jobs are unaffected.
 
@@ -377,7 +382,7 @@ it runs:
 | the **group** | **+ Sublayer** on the group's header (pick it with the **▼** beside **+ Layer**) | **per revolution** — after the group's layers have gone round | Mark, Jog, Terminal |
 
 **+ Sub** on a layer is shown once **Enable sublayers on layers** is ticked in
-[Rotary Setup](#rotary-behavior) (it is off by default); **+ Sublayer** on the group is always there.
+[BJJCZ Rotary Settings](#rotary-behavior) (it is off by default); **+ Sublayer** on the group is always there.
 
 ### Layer sublayers
 
@@ -465,7 +470,7 @@ where the seams fall. Nothing restarts at a split.
 
 ## Chuck vs. Roller
 
-Each is a **fixture profile** in Rotary Setup with its own action:
+Each is a **fixture profile** in BJJCZ Rotary Settings with its own action:
 
 - **Chuck** — the part is gripped and rotated directly. One motor rotation (through the gear
   ratio) is one part rotation, regardless of part size. Backlash compensation lives here.
@@ -474,6 +479,67 @@ Each is a **fixture profile** in Rotary Setup with its own action:
   Enter the part diameter and the roller diameter and FocuZ handles the conversion.
 - **Turntable** — a profile for a part that spins about the beam axis; its motor settings drive
   the **Rotary Jog** action today, and its marking action is on the roadmap.
+
+## Rotary A / B on the FocuZ:grbl controller
+
+A rotary can also run from the **FocuZ:grbl motion controller**, on its **X** or **Y** motor driver, in place of the
+laser controller's expansion axis. The letters are fixed: a rotary on the **Y driver is Rotary A**, one on the **X
+driver is Rotary B**. A driver set as a rotary works in **degrees**; X / Y jogging, homing and saved positions leave it
+out.
+
+!!! info "What it needs"
+    The motion controller needs firmware build **20261222** or later; on an older build FocuZ says so and offers no
+    rotary features on it. Projects that use Rotary A / B open only in a FocuZ version that has the feature.
+
+### Setting it up
+
+1. Plug the rotary's motor into the motion controller's X or Y driver. If a linear stage was on that driver, park it
+   **off its limit switches** before unplugging it.
+2. Open **Device ▸ Laser Setup ▸ Axis** and tick **Rotary on X** or **Rotary on Y**.
+3. The first time, FocuZ asks for the rotary's **Type** (Chuck or Roller) and how to start: **Import from BJJCZ**
+   copies your BJJCZ rotary settings of that type, **Manual** starts from defaults. **Cancel** leaves the box unticked.
+4. The **Rotary A / B Settings** page opens (it is also behind the button beside the tick). Press **OK**, then
+   **Save** in Laser Setup — nothing reaches the controller before Save.
+
+The settings page is the BJJCZ one with these differences:
+
+- **Type** in place of the fixture pages — one rotary, one type. A job made for a chuck does not run on a roller.
+- **Axle direction: along X / along Y** — the direction the rotary's axle lies in the laser's field. It is not the
+  driver the motor is on.
+- **Max Speed** and **Return Spd** stop at **25600** pulses per second, and **Ramp Min** is not shown (the motion
+  controller always ramps from rest). An imported speed above 21333 comes in as 21333.
+- **Return to 0 — by the shortest way**: off, a return unwinds every turn the part made; on, the rotary goes to the
+  nearest whole turn. Leave it off when a cable or hose turns with the part.
+- A **Homing** group (chuck only): **Home sensor fitted**, the direction to search, **Seek** and **Slow find** speeds
+  and the **Pull-off** in degrees. The pull-off has to take at least 0.1 s at the seek speed.
+
+!!! warning "Check Steps/Rot after an import"
+    After **Import from BJJCZ** the **Steps/Rot** box is highlighted. It is right only when the motor is on a driver
+    with the **same microstep setting** as before; when the motor moved to a different driver, enter that driver's
+    value. Steps/Rot also sets the real speed. **Check it:** jog 360° in the Motion window — the part must make exactly
+    one turn.
+
+!!! note "FocuZ holds the rotary's controller values"
+    FocuZ writes the rotary's values to the motion controller on Save, when it connects and when a job or trace starts.
+    A rotary value changed in the Terminal is replaced the next time. One controller used from two PCs follows
+    whichever connected last.
+
+### Actions
+
+With a driver ticked, the action list gains a **FocuZ Rotary** group: **2D Rotary A / B** and **2D Grid A / B** (2D
+Grid is a chuck action), and **Rotary Jog A / B** under Motion. They work like the BJJCZ actions described on this
+page; the BJJCZ ones are now listed as **2D BJJCZ Rotary (Chuck)** and **2D BJJCZ Rotary (Roller)** under **BJJCZ
+Rotary**. Existing projects open unchanged.
+
+### Homing and zero
+
+The rotary's **zero** is where you press **Set Zero** in the Motion window. With a home sensor fitted, **Home A** /
+**Home B** (Motion window, and rows in the **Home (FocuZ)** action) finds the sensor and keeps your zero: FocuZ
+remembers where the sensor sits from the zero you set, and puts the zero back from it after the controller restarts.
+Until a zero has been set or restored, the position shows with a **~**.
+
+- Fit the sensor's target on the **part side** of any gearing. A home may turn the part up to **one full turn**.
+- Without a sensor there is no Home: set the zero by hand after each controller restart.
 
 ## Rotary Jog
 
