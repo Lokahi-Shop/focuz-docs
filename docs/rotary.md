@@ -510,7 +510,7 @@ The settings page is the BJJCZ one with these differences:
   controller always ramps from rest). An imported speed above 21333 comes in as 21333.
 - **Return to 0 — by the shortest way**: off, a return unwinds every turn the part made; on, the rotary goes to the
   nearest whole turn. Leave it off when a cable or hose turns with the part.
-- A **Homing** group (chuck only): **Home sensor fitted**, the direction to search, **Seek** and **Slow find** speeds
+- A **Homing** group (chuck only): **Enable rotary home sensor**, the direction to search, **Seek** and **Slow find** speeds
   and the **Pull-off** in degrees. The pull-off has to take at least 0.1 s at the seek speed.
 
 !!! warning "Check Steps/Rot after an import"
