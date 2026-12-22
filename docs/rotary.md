@@ -32,6 +32,9 @@ page edits — and the fixture selected when you press **Save** becomes **your m
 action is the one offered in the action list, and the Motion window's rotary strip and the Rotary Jog action
 use it. (A project that already contains another fixture's action still runs.) Everything below is per profile.
 
+The settings are on tabs: **Rotary** (Settings, Rotary Behavior and Motor) and **Defaults** (Default Values).
+Rotary A / B Settings also has a **Homing** tab.
+
 ### Settings
 
 - **Invert Direction** — flip the rotation direction for both jogging and marking.
@@ -510,7 +513,7 @@ The settings page is the BJJCZ one with these differences:
   controller always ramps from rest). An imported speed above 21333 comes in as 21333.
 - **Return to 0 — by the shortest way**: off, a return unwinds every turn the part made; on, the rotary goes to the
   nearest whole turn. Leave it off when a cable or hose turns with the part.
-- A **Homing** group (chuck only): **Enable rotary home sensor**, the direction to search, **Seek** and **Slow find** speeds
+- A **Homing** tab (chuck only): **Enable rotary home sensor**, the direction to search, **Seek** and **Slow find** speeds
   and the **Pull-off** in degrees. The pull-off has to take at least 0.1 s at the seek speed.
 
 !!! warning "Check Steps/Rot after an import"
