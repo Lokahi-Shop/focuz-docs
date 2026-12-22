@@ -66,8 +66,8 @@ lens you're configuring.
 
 ## Laser Setup (Device ▸ Laser Setup)
 
-The full device configuration screen, on two tabs. **Laser** holds **Configuration** (what the machine is)
-and **Timing Defaults** (this machine's default delay and jump values). **Axis** holds the motorized-axis
+The full device configuration screen, on three tabs. **Laser** holds **Configuration** (what the machine is).
+**Timing** holds **Timing Defaults** (this machine's default delay and jump values). **Axis** holds the motorized-axis
 settings: Enable X / Y / Z, the positioning mode a run leaves the motion controller in (Absolute, G90, is the
 default and the recommended choice), and **Rotary on X / Rotary on Y** with a **Rotary A / B Settings** button for a
 rotary driven by the motion controller (see [Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller)).
