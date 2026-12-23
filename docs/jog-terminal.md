@@ -163,7 +163,7 @@ updates again when the run or trace ends.
 ### Rotary A / B
 
 A driver ticked as a rotary in **Laser Setup ▸ Axis** gets its own strip here — **Rotary A** for the Y driver,
-**Rotary B** for the X driver — with the same controls as the BJJCZ strip, in degrees, plus **Home A** / **Home B**
+**Rotary B** for the X driver (B is listed above A) — with the same controls as the BJJCZ strip, in degrees, plus **Home A** / **Home B**
 when a home sensor is fitted. The position shows within one turn, with a **~** while the zero has not been set or
 restored since the controller started. The CCW / CW buttons follow the rotary's **Invert Direction** setting. See
 [Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller).

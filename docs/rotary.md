@@ -187,6 +187,23 @@ controller is connected): jog **CCW / CW** by the set angle, **Set Zero** to def
 position as zero, and **Go to Zero** to rotate back to it at the Return Spd — with a live
 position readout. See [Motion, Homing & Terminal](jog-terminal.md).
 
+### Homing the BJJCZ rotary
+
+A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
+home sensor** on the **Homing** tab of BJJCZ Rotary Settings and set the direction to search, the **Seek** and
+**Slow find** speeds and the **Pull-off**. A **Home** button then shows on the BJJCZ Rotary strip, between **CW** and
+**Set Zero**, and the **Home (FocuZ)** action gets a **Home BJJCZ** row.
+
+- Both controllers have to be connected: the laser controller turns the rotary, the motion controller reads the
+  sensor. While one is missing, Home is grayed and its tip says why.
+- The home turns the part in short moves until the sensor shows, backs off, passes the sensor once slowly, and rests
+  one pull-off before it. It may turn the part up to **one full turn**.
+- Your **zero** is kept. Home once after pressing **Set Zero**: FocuZ remembers where the sensor sits from that zero,
+  and puts the zero back from it the next time you home after the laser controller was reconnected.
+- **Stop** takes effect when the move in progress ends.
+- The sensor input is shared with Rotary A / B. If another rotary is resting on its sensor, FocuZ moves it off, homes,
+  and moves it back.
+
 **Import Rotary from markcfg7…** pulls rotary parameters from an existing `markcfg7` file, the
 same way as the main [device import](hardware-setup.md). The Device Setup Wizard window
 ([first-run setup](getting-started/first-run.md)) offers the same import in its BJJCZ Rotary Settings
@@ -543,6 +560,7 @@ Until a zero has been set or restored, the position shows with a **~**.
 
 - Fit the sensor's target on the **part side** of any gearing. A home may turn the part up to **one full turn**.
 - Without a sensor there is no Home: set the zero by hand after each controller restart.
+- In the Home action the rotary rows are **Home BJJCZ**, **Home B**, **Home A**, and they home in that order.
 
 ## Rotary Jog
 
