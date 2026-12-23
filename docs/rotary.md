@@ -215,8 +215,8 @@ search takes, because the slow pass is what finds the position. A **Home** butto
 - Your **zero** is kept. Home once after pressing **Set Zero**: FocuZ remembers where the sensor sits from that zero,
   and puts the zero back from it the next time you home after the laser controller was reconnected. Later homes
   leave both as they are.
-- Until a zero has been set or put back since the laser controller connected, the strip's position shows with a
-  **~**. A **Home** pressed in the Motion window while there is no zero and nothing remembered ends with a message
+- With the home sensor enabled, the strip's position shows with a **~** until a zero has been set or put back
+  since the laser controller connected. (Without a home sensor the position always shows plain.) A **Home** pressed in the Motion window while there is no zero and nothing remembered ends with a message
   saying what to do: turn the part to where your job starts, press **Set Zero**, then press **Home** once more.
 - Pressing **Set Zero** again moves the remembered sensor position along with the zero. If you press it while the
   zero was not known yet (after a reconnect, before a home), the remembered position is cleared: home once to
