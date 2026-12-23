@@ -230,6 +230,9 @@ search takes, because the slow pass is what finds the position. A **Home** butto
   zero was not known yet (after a reconnect, before a home), the saved sensor position is cleared: home once to
   save it again. If the saved sensor position cannot be written to disk at a Set Zero, FocuZ says so: the new one is
   in use until FocuZ closes, and after a restart you set the zero again.
+- The zero belongs to the fixture it was set on. Changing the machine's rotary type in Rotary Settings (for example
+  from the chuck to a roller) marks the zero as not set, and a **Set Zero** made on another type leaves the chuck's
+  saved sensor position alone. Back on the chuck, **Home** puts its zero back from the saved sensor position.
 - While its home runs, the **Home** button reads **Stop**. The home then ends when the move in progress has finished.
   In a job, **Pause** holds the home at the same point.
 - The sensor input is shared with Rotary A / B, and only the rotary being homed moves. If another rotary is resting
