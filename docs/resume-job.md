@@ -173,9 +173,9 @@ belongs to.
 
 - **File ▸ Open backup jobs** lists the kept jobs, newest first, with how each run ended. Runs that did not
   finish are highlighted. A backup opens as an **unsaved, untitled job**: Save asks where to put it.
-- **Preferences ▸ Resume** has the switch, how many to keep (the last 5 by default, 1 to 20), the space in use
-  and **Clear backups**. The most recent unfinished run of each job is kept outside that number until it is
-  resumed, dismissed or cleared.
+- **Preferences ▸ Resume** has the switch, how many runs to keep (the last 5 by default, 1 to 20), the space in
+  use and **Clear runs**. The number counts runs, not backups: a run counts with or without a backup. The most
+  recent unfinished run of each job is kept outside that number until it is resumed, dismissed or cleared.
 - With the switch off, Run starts sooner on a large job — and a job with unsaved changes has no Recorded resume.
   **Locate** still works on whatever job is open.
 - A project with no unsaved changes needs no backup: the saved file is the job.

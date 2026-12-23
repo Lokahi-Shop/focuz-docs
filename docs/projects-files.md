@@ -138,9 +138,11 @@ The dialog has four tabs; **OK** saves all of them at once.
 - **Job backups ▸ Back up the job at Run when it has unsaved changes** — on by default. The backup is what a
   resume opens after a power loss, and it can be opened from **File ▸ Open backup jobs**. Off, Run starts sooner on
   a large job, and a job that was not saved cannot be resumed from its record.
-- **Keep the last** — how many runs to keep, 1 to 20 (default 5). A run that did not finish is kept until it is
-  resumed or dismissed.
-- The space the backups use, and **Clear backups** — it asks first when a run that did not finish is among them.
+- **Keep the last** — how many runs to keep, 1 to 20 (default 5). The number counts **runs, not backups**: a run
+  counts with or without a backup, so there can be fewer backups than runs. A run that did not finish is kept
+  until it is resumed or dismissed, on top of that number.
+- How many runs are kept and the space they use, and **Clear runs** — it deletes the kept runs with their job
+  backups, and asks first, saying how many of them did not finish.
 
 The motion controller's **After a run, set positioning mode (G90/G91)** setting is in **Device ▸ Laser Setup**, under
 **Motorized Axis (FocuZ controlled)** — see [Distance mode](jog-terminal.md#distance-mode-g90-g91).
