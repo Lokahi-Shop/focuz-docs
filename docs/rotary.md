@@ -245,6 +245,9 @@ check: the sensor should be found at the saved position. This is the same for th
   **Stop the job** takes the place of Decide later there.
 - It does not show on the first home after **Set Zero** (that home saves the position), nor on a home after the
   controller was reconnected or restarted (that home puts the zero back).
+- If a rotary row of a **Home (FocuZ)** action was to put the zero back and could not (the log says why), the job is
+  held in the same way and asks **Continue** or **Stop the job**. Continue marks from a zero that is not the one
+  you set.
 
 **Tolerance** is a whole number of the rotary's own motor steps: one step is one pulse to the driver (a microstep),
 as counted in **Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary. **0** asks at any
@@ -255,7 +258,11 @@ difference.
 - BJJCZ rotary: the home reads the sensor between two position readings, so it knows the trigger to a few steps.
   Each home's log line says how many (*sensor found: within N steps*).
 
-If a home still asks when nothing has moved, raise the Tolerance to a little above the difference the question shows.
+Under the box, the Homing tab shows the Tolerance in degrees and what the last checked home found, for example
+*Last home (2:32 PM): sensor found 2 steps (0.045°) from its saved position*. It covers the homes made since FocuZ
+started. For the BJJCZ rotary it adds how closely that home read the sensor.
+
+If a home still asks when nothing has moved, raise the Tolerance to a little above the difference shown there.
 
 **Import Rotary from markcfg7…** pulls rotary parameters from an existing `markcfg7` file, the
 same way as the main [device import](hardware-setup.md). The Device Setup Wizard window

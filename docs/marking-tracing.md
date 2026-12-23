@@ -88,8 +88,13 @@ run began with installed.
 
 If the job marks on a rotary whose position shows with a **~** in the Motion window, its zero has not been set, and
 **Run** says so before anything starts. Choose **Cancel**, turn the part to where the job starts and press
-**Set Zero** (or **Home** when a saved zero can be put back), then press Run again. **Run anyway** marks from
-wherever the rotary stands now.
+**Set Zero** (or **Home** when a saved zero can be put back), then press Run again. **Run anyway** marks from the
+zero as it is: where the rotary stood when its controller connected or restarted, or where a home left it. That
+is not where the rotary stands now if it has turned since.
+
+The warning comes last, after every check that can refuse the run. With a **Resume Job** action in the job it looks
+only at the actions the resume will run, and leaves a rotary the resume has a recorded position for to the resume's
+own rotary step.
 
 The warning does not show when a **Home (FocuZ)** action homes that rotary before the job's first rotary mark and the
 home can put the zero back. See [Homing the BJJCZ rotary](rotary.md#homing-the-bjjcz-rotary) and
