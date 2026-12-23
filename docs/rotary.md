@@ -254,6 +254,8 @@ check: the sensor should be found at the saved position. This is the same for th
   that is no longer set is put back from the saved sensor position). In a job the job then moves on; **Continue**
   goes on with the zero as it is, and **Stop the job** ends the run. Outside a job the other choice is
   **Leave as it is**.
+- If the sensor's new position could not be written to disk, FocuZ says so: the new position is in use until
+  FocuZ closes, and the old one is back after that.
 
 **Tolerance** is a whole number of the rotary's own motor steps: one step is one pulse to the driver (a microstep),
 as counted in **Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary. **0** asks at any

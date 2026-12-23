@@ -92,7 +92,7 @@ If the job marks on a rotary whose position shows with a **~** in the Motion win
 zero as it is: where the rotary stood when its controller connected or restarted, or where a home left it. That
 is not where the rotary stands now if it has turned since.
 
-The warning comes last, after every check that can refuse the run. With a **Resume Job** action in the job it looks
+The warning comes after the other checks Run makes when it is pressed. With a **Resume Job** action in the job it looks
 only at the actions the resume will run, and leaves a rotary the resume has a recorded position for to the resume's
 own rotary step.
 
