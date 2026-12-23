@@ -249,9 +249,11 @@ check: the sensor should be found at the saved position. This is the same for th
   held in the same way and asks **Continue** or **Stop the job**. Continue marks from a zero that is not the one
   you set.
 - If your answer could not be carried out (for example the controller restarted, or did not confirm the corrected
-  position), FocuZ says why and whether the zero may have changed, then offers **Home again**: only that rotary
-  homes again and its sensor is checked again. In a job the job then moves on; **Continue** goes on with the zero
-  as it is, and **Stop the job** ends the run. Outside a job the other choice is **Leave as it is**.
+  position), FocuZ says why and what state the zero is in: unchanged, possibly moved by the difference, or no
+  longer set. It then offers **Home again**: only that rotary homes again and its sensor is checked again (a zero
+  that is no longer set is put back from the saved sensor position). In a job the job then moves on; **Continue**
+  goes on with the zero as it is, and **Stop the job** ends the run. Outside a job the other choice is
+  **Leave as it is**.
 
 **Tolerance** is a whole number of the rotary's own motor steps: one step is one pulse to the driver (a microstep),
 as counted in **Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary. **0** asks at any
@@ -266,7 +268,8 @@ difference.
 
 Under the box, the Homing tab shows the Tolerance in degrees and what the last checked home found, for example
 *Last home (2:32 PM): sensor found 2 steps (0.045°) from its saved position*. It covers the homes made since FocuZ
-started. When a BJJCZ home read the sensor to more than one step, the line says to how many.
+started. When a BJJCZ home read the sensor to more than one step, the line says to how many, and after a
+*what moved?* answer it says what was done. On a Roller or Turntable page, which cannot home, these lines are blank.
 
 If a home still asks when nothing has moved, raise the Tolerance to a little above the difference shown there.
 
