@@ -202,7 +202,8 @@ position readout. See [Motion, Homing & Terminal](jog-terminal.md).
 
 A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
 home sensor** on the **Homing** tab of Rotary Settings and set the direction to search, the **Seek** and
-**Slow find** speeds and the **Pull-off**. **Seek** can't be above the motor's **Max Speed**, and **Slow find** can't
+**Slow find** speeds, the **Pull-off** and the **Tolerance** (see
+[When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). **Seek** can't be above the motor's **Max Speed**, and **Slow find** can't
 be above **Seek**. Seek starts at 1000 pulses/sec (or at Max Speed when that is lower): it only decides how long the
 search takes, because the slow pass is what finds the position. A **Home** button then shows on the BJJCZ Rotary strip, between **CW** and **Set Zero**, and the
 **Home (FocuZ)** action gets a **Home BJJCZ** row.
@@ -214,7 +215,7 @@ search takes, because the slow pass is what finds the position. A **Home** butto
   and more when it starts on the sensor and has to back away first.
 - Your **zero** is kept. Home once after pressing **Set Zero**: FocuZ remembers where the sensor sits from that zero,
   and puts the zero back from it the next time you home after the laser controller was reconnected. Later homes
-  leave both as they are.
+  check the sensor against that saved position (see below).
 - With the home sensor enabled, the strip's position shows with a **~** until a zero has been set or put back
   since the laser controller connected. (Without a home sensor the position always shows plain.) A **Home** pressed in the Motion window while there is no zero and nothing remembered ends with a message
   saying what to do: turn the part to where your job starts, press **Set Zero**, then press **Home** once more.
@@ -225,6 +226,26 @@ search takes, because the slow pass is what finds the position. A **Home** butto
   In a job, **Pause** holds the home at the same point.
 - The sensor input is shared with Rotary A / B, and only the rotary being homed moves. If another rotary is resting
   on the sensor, the home ends with a message: turn that rotary off the sensor, then home again.
+
+#### When a home finds the sensor somewhere else
+
+Once FocuZ has saved where the sensor sits from your zero, every later home made while the zero is known is a
+check: the sensor should be found at the saved position. This is the same for the BJJCZ rotary and Rotary A / B.
+
+- Found within the **Tolerance** on the Homing tab, nothing changes.
+- Found farther away, something has moved since the position was saved, and FocuZ asks what:
+    - **The rotary moved** (the motor lost steps, or the chuck slipped): the zero is put back from the sensor.
+    - **The sensor moved** (the sensor or its target was adjusted): your zero stays, and the sensor's new position
+      is saved.
+    - **Decide later** leaves both as they are, and the next home asks again.
+- The question shows after **Home** in the Motion window and after a home typed in the Terminal. At a rotary row of a
+  **Home (FocuZ)** action it holds the job, with the laser off and the rotary at rest, until it is answered;
+  **Stop the job** takes the place of Decide later there.
+- It does not show on the first home after **Set Zero** (that home saves the position), nor on a home after the
+  controller was reconnected or restarted (that home puts the zero back).
+
+**Tolerance** is in the rotary's own motor steps and starts at 0.5, so any difference of one step or more asks. If a
+home still asks when nothing has moved, raise it to a little above the difference the question shows.
 
 **Import Rotary from markcfg7…** pulls rotary parameters from an existing `markcfg7` file, the
 same way as the main [device import](hardware-setup.md). The Device Setup Wizard window
@@ -585,8 +606,10 @@ Until a zero has been set or restored, the position shows with a **~**.
 
 - Fit the sensor's target on the **part side** of any gearing. A home may turn the part up to **one and a half
   turns**.
-- FocuZ saves where the sensor sits on the first home after you press **Set Zero**; later homes leave your zero and
-  that saved position as they are. Pressing **Set Zero** again moves the saved position along with the zero; pressed
+- FocuZ saves where the sensor sits on the first home after you press **Set Zero**; later homes check the sensor
+  against that saved position. Within the **Tolerance** on the rotary's Homing tab your zero and the saved position
+  stay as they are; beyond it FocuZ asks what moved, the rotary or the sensor (see
+  [When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). Pressing **Set Zero** again moves the saved position along with the zero; pressed
   while the position still shows a **~**, it clears the saved position (home once to save it again).
 - Without a sensor there is no Home: set the zero by hand after each controller restart.
 - In the Home action the rotary rows are **Home BJJCZ**, **Home B**, **Home A**, and they home in that order.

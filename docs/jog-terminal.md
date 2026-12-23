@@ -164,7 +164,10 @@ One rotary strip acts at a time: while one is moving, setting its zero or homing
 wait while a Home or a jog to a saved position is running. **Run** and **Trace** do not start until the strip has
 finished. With a home sensor enabled the strip also has **Home**, which reads **Stop** while its home runs (see
 [Homing the BJJCZ rotary](rotary.md#homing-the-bjjcz-rotary)), and the position then shows with a **~** until a
-zero has been set, or put back by a home, since the laser controller connected.
+zero has been set, or put back by a home, since the laser controller connected. A home that finds the sensor away
+from its saved position asks what moved, the rotary or the sensor (see
+[When a home finds the sensor somewhere else](rotary.md#when-a-home-finds-the-sensor-somewhere-else)); this is the
+same for Rotary A / B.
 
 ### Rotary A / B
 
