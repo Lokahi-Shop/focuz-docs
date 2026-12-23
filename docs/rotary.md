@@ -244,8 +244,16 @@ check: the sensor should be found at the saved position. This is the same for th
 - It does not show on the first home after **Set Zero** (that home saves the position), nor on a home after the
   controller was reconnected or restarted (that home puts the zero back).
 
-**Tolerance** is in the rotary's own motor steps and starts at 0.5, so any difference of one step or more asks. If a
-home still asks when nothing has moved, raise it to a little above the difference the question shows.
+**Tolerance** is in the rotary's own motor steps: one step is one pulse to the driver (a microstep), as counted in
+**Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary, and the smallest value, 0.5, asks
+at any difference of one step or more.
+
+- Rotary A / B: the controller notes the very step the sensor trips on, and a sensor that trips near the edge of a
+  step can read one step either way.
+- BJJCZ rotary: the home reads the sensor between two position readings, so it knows the trigger to a few steps.
+  Each home's log line says how many (*sensor found: within N steps*).
+
+If a home still asks when nothing has moved, raise the Tolerance to a little above the difference the question shows.
 
 **Import Rotary from markcfg7…** pulls rotary parameters from an existing `markcfg7` file, the
 same way as the main [device import](hardware-setup.md). The Device Setup Wizard window
