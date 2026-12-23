@@ -160,6 +160,8 @@ The rotary zero is the part FocuZ has to get right:
   there. If you are not sure, **Cancel**, line the part up the way you normally do — mark, trace, align — set
   the rotary zero, and start the job with **Locate**.
 
+FocuZ does this before the first action of the resumed run that turns the rotary: a rotary action or a Rotary Jog.
+
 ## Time and Trace
 
 With a Resume Job action in place, the Sequencer's time and the progress bar cover the part that will run.
