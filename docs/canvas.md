@@ -258,7 +258,7 @@ selection and **Ctrl+V** pastes below the selected row (into it for files and ob
 row selected it pastes next to that row's own action or group. A perimeter row takes a paste as part of its
 layer. A copied sublayer brings its settings, mode and cut art; a group sublayer that marks one layer points at
 the layer in the same position of its new group, and says so when there is none. Ctrl+click or Shift+click several
-sublayers of one layer to copy them together. On a rotary action whose BJJCZ Rotary Settings has **Enable sublayers on
+sublayers of one layer to copy them together. On a rotary action whose Rotary Settings has **Enable sublayers on
 layers** switched off, a layer's sublayer can't be pasted onto a layer — paste a group sublayer onto the group instead.
 
 **Move up / Move down / Move to top / Move to bottom** reorder a layer inside its group, a group inside its
