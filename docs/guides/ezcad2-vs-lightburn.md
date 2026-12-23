@@ -127,7 +127,8 @@ the ground up:
   in one install, each with its own corrections, offsets and focus height, and switching lenses is a
   single pick from the lens button. See [Lenses, Corrections & Calibration](../lenses-corrections.md).
 
-And more: see the [Overview](../index.md).
+And more: see [What sets FocuZ apart](https://lokahi.shop/pages/what-sets-focuz-apart) for the full list,
+or the [Overview](../index.md).
 
 FocuZ doesn't try to be a drawing program. Design in the program you already know, whether that's a
 drawing program, a CAD program or a 3D modeling program, and import the result: SVG, DXF, AI, EPS or PDF
