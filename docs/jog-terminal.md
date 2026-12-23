@@ -160,12 +160,18 @@ themselves. **Hull, Perimeter and Area** traces never turn the part, so the stri
 during them — handy for lining the part up while the outline is shown. The position readout
 updates again when the run or trace ends.
 
+One rotary strip acts at a time: while one is moving, setting its zero or homing, the others wait, and all of them
+wait while a Home or a jog to a saved position is running. **Run** and **Trace** do not start until the strip has
+finished. With a home sensor enabled the strip also has **Home**, which reads **Stop** while its home runs (see
+[Homing the BJJCZ rotary](rotary.md#homing-the-bjjcz-rotary)).
+
 ### Rotary A / B
 
 A driver ticked as a rotary in **Laser Setup ▸ Axis** gets its own strip here — **Rotary A** for the Y driver,
 **Rotary B** for the X driver (B is listed above A) — with the same controls as the BJJCZ strip, in degrees, plus **Home A** / **Home B**
 when a home sensor is fitted. The position shows within one turn, with a **~** while the zero has not been set or
-restored since the controller started. The CCW / CW buttons follow the rotary's **Invert Direction** setting. See
+restored since the controller started. The CCW / CW buttons follow the rotary's **Invert Direction** setting. While
+a Rotary A / B move from this window is running, the top bar's button reads **Stop** and stops that move. See
 [Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller).
 
 !!! warning "How jogging really behaves (open-loop)"
@@ -197,7 +203,9 @@ linear**). That driver's word is then in **degrees**, and:
   Direction; the Motion window's buttons do;
 - inside a job, turn a rotary with a rotary action or **Rotary Jog A / B**, not with a command line;
 - rotary values typed here (`$100A=…` and the like) are replaced by FocuZ's own the next time it connects, saves
-  Laser Setup or starts a job.
+  Laser Setup or Rotary Settings, or starts a job or trace;
+- a driver's rotary mode (`$28X=…`, `$28Y=…`) is not sent from here: it follows the **Rotary on X / Rotary on Y**
+  tick in Laser Setup ▸ Axis.
 
 ### Commands FocuZ doesn't send
 

@@ -46,7 +46,9 @@ On a rotary action the trace follows the **splits**, not the flat artwork:
   rectangle, exactly as on a flat job, without rotating. A design that wraps further than the lens
   field reaches is clipped to the field.
 
-Full and Single Layer always return the rotary to zero when they finish or are stopped.
+Full and Single Layer always return the rotary to zero when they finish or are stopped. If the rotary can't
+make a move during a trace, the trace ends there with a message instead of showing the later splits at the wrong
+angle.
 
 ## Running a job
 
