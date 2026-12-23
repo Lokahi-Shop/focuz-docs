@@ -225,7 +225,7 @@ Per layer:
 | **Power** (%) | Laser power (0.001–100). |
 | **Frequency** (kHz) | Pulse frequency, clamped to the device min/max. |
 | **Q-Pulse** | Pulse-width / energy-per-pulse control. Shown only while **Enable pulse width** is on in [Laser Setup](hardware-setup.md#fiber-pulse-settings) (a MOPA source); the value is kept while it is off. |
-| **# of Passes** | Repeats each fill line (or, for a contour fill, each ring) that many times before moving on — like a per-segment pass count. **Unidirectional** and **Thatch** repeat a line in the same direction every time. **Snake** does the same for each straight run of its curve — run 1, run 1 again, round the turn, run 2, run 2 again — and marks each turn once. **Bidirectional** and **Cross** go back and forth along the line. Hidden for Wobble and Hilbert, where it doesn't apply. The whole-layer pass count is **Repeat** in the layer header. |
+| **# of Passes** | Repeats each fill line (or, for a contour fill, each ring) that many times before moving on — like a per-segment pass count. **Unidirectional** and **Thatch** repeat a line in the same direction every time. **Snake** does the same for each straight run of its curve — run 1, run 1 again, round the turn, run 2, run 2 again — and marks each turn once. **Bidirectional** and **Cross** go back and forth along the line. Hidden for Wobble, where it doesn't apply. The whole-layer pass count is **Repeat** in the layer header. |
 
 ## Fill types
 
@@ -361,11 +361,11 @@ been entered yet, and **Enter** or clicking away enters it.
 
 | Scope | The ramp runs… |
 |---|---|
-| **Segment** | along each stroke: one fill line, one contour ring, the whole curve of a Hilbert or Snake fill, one outline |
-| **Chord** *(Hilbert, Snake)* | along each straight run of the curve |
+| **Segment** | along each stroke: one fill line, one contour ring, the whole curve of a Snake fill, one outline |
+| **Chord** *(Snake)* | along each straight run of the curve |
 | **Quadrant** *(Thatch)* | across the lines of each thatch quadrant. Outlines and lines in the artwork mark at the first value |
-| **Fill** | across each shape's fill, 0 → 100 % over that fill's own lines, starting again for the next shape — line by line (or ring by ring); on a **Hilbert** or **Snake** fill, along the full length of the curve. Anything that is not fill (an outline, an open line) marks at the first value; a layer with no fill at all behaves as Layer |
-| **Layer** | across everything the layer marks in one pass — stroke by stroke, fill first and the outline after it; on a **Hilbert** or **Snake** fill, along the full length of everything marked |
+| **Fill** | across each shape's fill, 0 → 100 % over that fill's own lines, starting again for the next shape — line by line (or ring by ring); on a **Snake** fill, along the full length of the curve. Anything that is not fill (an outline, an open line) marks at the first value; a layer with no fill at all behaves as Layer |
+| **Layer** | across everything the layer marks in one pass — stroke by stroke, fill first and the outline after it; on a **Snake** fill, along the full length of everything marked |
 
 A ticked value whose second value is the same as the first doesn't vary: if every ticked value matches, the
 layer marks as a plain fill. In the Settings Library, ticking a Vary box starts its second value at the
@@ -385,9 +385,9 @@ With Power Dither off, a power ramp changes power only when it reaches the laser
 band of the ramp marks at one steady power. On textures that react to every small change, such as a frost,
 leaving Power Dither off gives the cleanest bands.
 
-On a Hilbert or Snake fill, Fill and Layer run 0 → 100 % over the whole fill even when the curve is in
+On a Snake fill, Fill and Layer run 0 → 100 % over the whole fill even when the curve is in
 several sections; Segment starts again on each section. Chord needs straight runs of at least 0.25 mm
-to show — on a Hilbert fill that means cells that size or larger (a low depth, or a large shape).
+to show.
 
 **Type** — **1 → 2** ramps from the first value to the second; **1 → 2 → 1** goes to the second and
 back — the middle line of a group (both middle lines of an even count), or the middle step of a stroke,
@@ -406,7 +406,7 @@ the ramp: above 50 % it stays near the first value longer, below 50 % it reaches
 
 ### How the ramp steps along a stroke
 
-The stroke (for Fill and Layer on a Hilbert or Snake fill: the whole fill) is divided into equal steps:
+The stroke (for Fill and Layer on a Snake fill: the whole fill) is divided into equal steps:
 as many **0.25 mm** steps as fit, up to **200** (0.5 % of its length each). Every stroke of 0.25 mm or more
 gets at least **two** steps (three with 1 → 2 → 1), so on a stroke shorter than 0.5 mm the steps are shorter
 than 0.25 mm. A 10 mm line gets 40 steps, a 100 mm line 200 (0.5 mm each), a 1 mm line four, and a default

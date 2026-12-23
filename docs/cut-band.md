@@ -39,12 +39,16 @@ plus one that only exists here:
   ring is a continuous pass along the cut.
 - **Wobble** — circles marched along the band's centreline, sized to touch both edges. Only offered
   once **Distance** is non-zero, since it needs a band to size itself against.
-- **Unidirectional / Bidirectional / Cross / Snake / Hilbert Curve / Thatch** — the standard fills,
+- **Unidirectional / Bidirectional / Cross / Snake / Thatch** — the standard fills,
   applied within the band.
 - **None** — no band fill. The outline controls are hidden with this setting, so if what you want
   is a single cut line, set **Distance** to 0 instead.
 
 **Spacing** sets the gap between fill passes, exactly as it does for a normal fill.
+
+A band with a non-zero **Distance** can also carry [Variation](sequencer.md#variation): tick **Speed**,
+**Power**, **Freq** or **Q-Pulse** and give each its second value, and the band's fill ramps between the two
+just as a normal fill does.
 
 ## Edges and order
 
