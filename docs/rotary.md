@@ -203,7 +203,8 @@ position readout. See [Motion, Homing & Terminal](jog-terminal.md).
 A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
 home sensor** on the **Homing** tab of Rotary Settings and set the direction to search, the **Seek** and
 **Slow find** speeds and the **Pull-off**. **Seek** can't be above the motor's **Max Speed**, and **Slow find** can't
-be above **Seek**. A **Home** button then shows on the BJJCZ Rotary strip, between **CW** and **Set Zero**, and the
+be above **Seek**. Seek starts at 1000 pulses/sec (or at Max Speed when that is lower): it only decides how long the
+search takes, because the slow pass is what finds the position. A **Home** button then shows on the BJJCZ Rotary strip, between **CW** and **Set Zero**, and the
 **Home (FocuZ)** action gets a **Home BJJCZ** row.
 
 - Both controllers have to be connected: the laser controller turns the rotary, the motion controller reads the
@@ -214,6 +215,9 @@ be above **Seek**. A **Home** button then shows on the BJJCZ Rotary strip, betwe
 - Your **zero** is kept. Home once after pressing **Set Zero**: FocuZ remembers where the sensor sits from that zero,
   and puts the zero back from it the next time you home after the laser controller was reconnected. Later homes
   leave both as they are.
+- Until a zero has been set or put back since the laser controller connected, the strip's position shows with a
+  **~**. A **Home** pressed in the Motion window while there is no zero and nothing remembered ends with a message
+  saying what to do: turn the part to where your job starts, press **Set Zero**, then press **Home** once more.
 - Pressing **Set Zero** again moves the remembered sensor position along with the zero. If you press it while the
   zero was not known yet (after a reconnect, before a home), the remembered position is cleared: home once to
   save it again.
