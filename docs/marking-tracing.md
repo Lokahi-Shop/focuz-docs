@@ -84,6 +84,17 @@ action #1 counts like a Home action here — it homes Z itself, so there is no p
 refused at Run when Z isn't homed at that point, or when a Lens Change before it leaves a lens other than the one the
 run began with installed.
 
+### Rotary zero not set
+
+If the job marks on a rotary whose position shows with a **~** in the Motion window, its zero has not been set, and
+**Run** says so before anything starts. Choose **Cancel**, turn the part to where the job starts and press
+**Set Zero** (or **Home** when a saved zero can be put back), then press Run again. **Run anyway** marks from
+wherever the rotary stands now.
+
+The warning does not show when a **Home (FocuZ)** action homes that rotary before the job's first rotary mark and the
+home can put the zero back. See [Homing the BJJCZ rotary](rotary.md#homing-the-bjjcz-rotary) and
+[Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller).
+
 ## Progress
 
 While marking, a **progress bar** shows where you are — a breadcrumb of group / layer / sublayer / pass —

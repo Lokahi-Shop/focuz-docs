@@ -219,6 +219,8 @@ search takes, because the slow pass is what finds the position. A **Home** butto
 - With the home sensor enabled, the strip's position shows with a **~** until a zero has been set or put back
   since the laser controller connected. (Without a home sensor the position always shows plain.) A **Home** pressed in the Motion window while there is no zero and nothing remembered ends with a message
   saying what to do: turn the part to where your job starts, press **Set Zero**, then press **Home** once more.
+  While the **~** shows, **Run** warns before a job that marks on this rotary (see
+  [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
 - Pressing **Set Zero** again moves the remembered sensor position along with the zero. If you press it while the
   zero was not known yet (after a reconnect, before a home), the remembered position is cleared: home once to
   save it again.
@@ -244,9 +246,9 @@ check: the sensor should be found at the saved position. This is the same for th
 - It does not show on the first home after **Set Zero** (that home saves the position), nor on a home after the
   controller was reconnected or restarted (that home puts the zero back).
 
-**Tolerance** is in the rotary's own motor steps: one step is one pulse to the driver (a microstep), as counted in
-**Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary, and the smallest value, 0.5, asks
-at any difference of one step or more.
+**Tolerance** is a whole number of the rotary's own motor steps: one step is one pulse to the driver (a microstep),
+as counted in **Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary. **0** asks at any
+difference.
 
 - Rotary A / B: the controller notes the very step the sensor trips on, and a sensor that trips near the edge of a
   step can read one step either way.
@@ -610,7 +612,8 @@ Rotary**. Existing projects open unchanged.
 The rotary's **zero** is where you press **Set Zero** in the Motion window. With a home sensor fitted, **Home A** /
 **Home B** (Motion window, and rows in the **Home (FocuZ)** action) finds the sensor and keeps your zero: FocuZ
 remembers where the sensor sits from the zero you set, and puts the zero back from it after the controller restarts.
-Until a zero has been set or restored, the position shows with a **~**.
+Until a zero has been set or restored, the position shows with a **~**, and **Run** warns before a job that marks on
+that rotary (see [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
 
 - Fit the sensor's target on the **part side** of any gearing. A home may turn the part up to **one and a half
   turns**.
