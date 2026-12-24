@@ -151,6 +151,9 @@ while that split is under the lens.
 Resume adds no rotary move of its own. Once the rotary zero is right, the job's usual approach takes the part to
 the start split, from the marking side, as it does for the first split of any revolution.
 
+A job that stopped because a rotary move did not finish is resumed the same way: the start position is the split the
+rotary was turning to. Fix what stopped the move and check where the part stands first.
+
 The rotary zero is the part FocuZ has to get right:
 
 - **The laser controller stayed connected** since the stop — nothing to do.
