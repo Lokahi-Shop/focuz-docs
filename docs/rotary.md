@@ -237,6 +237,9 @@ search takes, because the slow pass is what finds the position. A **Home** butto
 - With the home sensor enabled, the strip's position shows with a **~** until a zero has been set or put back
   since the laser controller connected. (Without a home sensor the position always shows plain.) A **Home** pressed in the Motion window while there is no zero and no saved sensor position ends with a message
   saying what to do: turn the part to where your job starts, press **Set Zero**, then press **Home** once more.
+  A **Home** pressed there that should have put the zero back from the saved sensor position, and could not, ends
+  with a message that says why; the **~** stays. Press **Home** again, or turn the part to where your job starts and
+  press **Set Zero**.
   While the **~** shows, **Run** warns before a job that marks on this rotary (see
   [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
 - Pressing **Set Zero** again moves the saved sensor position along with the zero. If you press it while the
@@ -676,6 +679,9 @@ that rotary (see [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
 - **Home A** / **Home B** is done when the controller itself shows the rotary as homed. If the home was stopped, or
   the controller does not show it as homed, FocuZ says so and nothing about the zero changes. A home that is stopped
   before it has started is not sent afterwards.
+- A **Home** pressed in the Motion window that should have put the zero back from the saved sensor position, and
+  could not, ends with a message that says why; the **~** stays. Press **Home** again, or turn the part to where
+  your job starts and press **Set Zero**. (In a job, a Home row asks whether to continue or stop instead.)
 - Without a sensor there is no Home: set the zero by hand after each controller restart.
 - In a resumed job, FocuZ asks about a rotary's position before the first action that turns it — a rotary action, a
   Rotary Jog or a Home row. A Home row that puts the zero back from the saved sensor position asks nothing.
