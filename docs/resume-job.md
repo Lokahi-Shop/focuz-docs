@@ -35,7 +35,8 @@ of the job:
 - it is **never saved** with the project, copied, or stored in the Library;
 - it **removes itself** when the run it started completes. To keep it, untick **Delete this action when the job
   completes** on the card; it then stays at the same start position, and FocuZ remembers the choice. If the run
-  stops again, it stays and points at the new stopping place;
+  stops again, it stays and points at the new stopping place. A resumed run that is stopped before its first step
+  (at a card, during the moves back, or in a ticked setup action) leaves the action at the start position it had;
 - **Delete** on the card removes it — delete it to run the whole job.
 
 When a run did not finish (FocuZ or the PC stopped, or a controller dropped out), a one-line bar appears above
@@ -155,10 +156,15 @@ The rotary zero is the part FocuZ has to get right:
 - **The laser controller stayed connected** since the stop — nothing to do.
 - **FocuZ was restarted or the connection dropped, but the laser controller kept its power** — FocuZ puts the
   rotary zero back from the record. Nothing is asked.
+- **You set the rotary zero, or homed the rotary, after reconnecting** — FocuZ uses that zero. Nothing is asked.
 - **The laser controller lost power**, or the rotary moved since the record was written — a card shows the angle
   the part should be at. **OK** means the part has not turned since the run stopped; FocuZ takes it as standing
-  there. If you are not sure, **Cancel**, line the part up the way you normally do — mark, trace, align — set
+  there for the job. With a home sensor enabled the position keeps its **~** afterwards, until you home or press
+  **Set Zero**. If you are not sure, **Cancel**, line the part up the way you normally do — mark, trace, align — set
   the rotary zero, and start the job with **Locate**.
+- **A Home row of the resumed run turned the rotary but could not put its zero back** — the row's card says that
+  the recorded position no longer applies. If the controller has been reconnected since the recorded run, the next
+  action that turns the rotary stops and asks you to line the part up.
 
 FocuZ does this before the first action of the resumed run that turns the rotary: a rotary action or a Rotary Jog.
 
