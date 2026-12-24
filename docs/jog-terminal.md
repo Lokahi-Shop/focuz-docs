@@ -188,15 +188,41 @@ supports, so the Terminal answers with a one-line reason and **does not send** i
 | `G10`, `G92`, `G43.1`, `G49` | no work offsets on the controller — FocuZ keeps every offset itself |
 | `G20`, `G93` | FocuZ works in mm, at units-per-minute feed |
 | `G2`, `G3`, `G38` | arcs and probing aren't supported |
+| `G28`, `G30`, `G28.1`, `G30.1` | the controller keeps no stored positions — use a [saved position](#xy-positioning-saved-positions) or a **Go to Position** action |
+| a line with `Z` and `X` or `Y` on it (for example `G1 X10 Z5`) | Z moves on its own — put the Z move on its own line |
+| a `$J=` jog with no `X`, `Y` or `Z` on it (for example `$J=F100`) | a jog has to name the axis it moves |
+| `M0` | it pauses the controller until a cycle start, which FocuZ doesn't send |
+| `M3`, `M4`, `M5` | the controller has no spindle — use the output commands below |
+| any other G or M number, or a letter the controller doesn't know (`A`, `B`, `C`, `E` …) | not supported by the controller |
 | `$N…` (startup lines), `$C` (check mode) | not supported with FocuZ |
 | `$23Z=1`, `$10` without machine position, `$13=1` | settings FocuZ depends on (Z homes up; status reports in mm with machine position) |
 
 The same rules apply to **GRBL - Command** actions and **Terminal** sublayers: a job containing one of
 these lines is stopped at **Run** with the line and the reason listed, so you can correct it.
-In a job, homing (`$H…`) and controller settings are refused too — use a **Home** action to home. Everything
-else — moves, `G53`, `G90` / `G91`, `$J=` jogs, M-codes, queries — is sent as typed. In the Terminal itself,
-homing and the other settings are sent as typed. A `G53` line is a move to a **machine** position (G90 / G91
+In a job, homing (`$H…`) and controller settings are refused too — use a **Home** action to home. In the
+Terminal itself, homing and the other settings are sent as typed.
+
+#### Commands the controller accepts
+
+FocuZ sends a line only when every command on it is one the controller accepts:
+
+| Commands | Notes |
+| --- | --- |
+| `G0`, `G1`, `G4`, `G21`, `G53`, `G54`, `G90`, `G91`, `G94` | moves, dwell, mm, machine coordinates, absolute / incremental |
+| `G17`, `G18`, `G19`, `G40`, `G61`, `G80`, `G91.1` | accepted so a pasted program runs; they change nothing here |
+| `M7`, `M8`, `M9`, `M10`, `M14`, `M15`, `M16`, `M21` | the controller's eight outputs: the plain command switches the output **off**, the same command with `.1` (for example `M8.1`) switches it **on**. One output command per line |
+| `M1`, `M2`, `M30` | `M1` is ignored; `M2` and `M30` end the program and switch every output off |
+| `$J=` jogs | `G21`, `G53`, `G90`, `G91` with `X` / `Y` / `Z`, `F` and `N` only; a jog names at least one axis |
+
+A number has to match exactly: `G1`, `G01` and `G1.0` are all `G1`, but `G1.5` or `M7.01` is refused.
+A few values are checked too: `F`, `P`, `S`, `T` and `N` can't be negative, and a line can't be longer than
+255 characters once spaces and comments are removed. A `G53` line is a move to a **machine** position (G90 / G91
 don't apply to it), and counts as an absolute move for the [homing check](#terminal).
+
+**Z moves on its own line.** A line can name `X` and `Y` together, but a line that names `Z` can't also name
+`X` or `Y` — in a `$J=` jog too. FocuZ goes by the letters on the line, so `G1 X0 Z5` is not sent even where
+X would not move. Write two lines instead (`G1 X10 F500`, then `G1 Z5`): the controller runs them one after
+the other.
 
 Moves FocuZ makes itself (an Axis Jog, a Jog sublayer, the Motion window's Home X / Y moves, Home + Jog Lens 0, a
 Home action's return to 0, Return to Saved 0, Go to Position) run at your controller's **homing seek rate** (`$25`),
