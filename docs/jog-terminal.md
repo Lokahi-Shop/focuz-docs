@@ -113,8 +113,8 @@ then click to move by that step. Axes that aren't enabled in Device/Laser Setup 
 A driver set as a rotary (Laser Setup, Axis tab) has no Home or jog buttons here: it is driven from its own
 Rotary A / B strip below. With both X and Y set as rotaries, the Step XY and Feed XY rows are hidden too.
 The **Feed** boxes take 100 mm/min up to your controller's **maximum rate** for that axis (`$110` X, `$111` Y,
-`$112` Z; the XY box uses the lower of X and Y). A value outside that, or an empty box, is set to the nearest
-limit when you leave the box, and jogs use the value shown.
+`$112` Z; the XY box uses the lower of X and Y, and with one of them set as a rotary, the linear one's). A value
+outside that, or an empty box, is set to the nearest limit when you leave the box, and jogs use the value shown.
 
 These controls appear only while a FocuZ compatible controller is connected — every one of them
 sends a jog, so without the controller the section shows a note asking you to connect one and the

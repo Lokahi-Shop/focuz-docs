@@ -198,6 +198,10 @@ controller is connected): jog **CCW / CW** by the set angle, **Set Zero** to def
 position as zero, and **Go to Zero** to rotate back to it at the Return Spd — with a live
 position readout. See [Motion, Homing & Terminal](jog-terminal.md).
 
+The laser controller counts the rotary's position within a fixed range. Before a job whose turns would run past it,
+FocuZ unwinds the part by whole turns first (it ends at the same angle). If that cannot be done, the job stops there
+with a message and nothing more runs.
+
 ### Homing the BJJCZ rotary
 
 A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
@@ -234,7 +238,8 @@ search takes, because the slow pass is what finds the position. A **Home** butto
   from the chuck to a roller) marks the zero as not set, and a **Set Zero** made on another type leaves the chuck's
   saved sensor position alone. Back on the chuck, **Home** puts its zero back from the saved sensor position.
 - While its home runs, the **Home** button reads **Stop**. The home then ends when the move in progress has finished.
-  In a job, **Pause** holds the home at the same point.
+  In a job, **Pause** holds the home at the same point. A stop pressed while the rotary is unwinding whole turns
+  to make room on the laser controller's position counter lets that turn finish first, then ends as a stop.
 - The sensor input is shared with Rotary A / B, and only the rotary being homed moves. If another rotary is resting
   on the sensor, the home ends with a message: turn that rotary off the sensor, then home again.
 
@@ -604,6 +609,10 @@ out.
 5. Press **Save** in Laser Setup: that saves the tick, and the rotary's settings then go to the controller. From then
    on, a **Save** in Rotary Settings writes that rotary's settings to the controller right away.
 
+Un-ticking a driver sets it back to a linear axis on the controller as well. Until the controller has taken that,
+FocuZ sends no X / Y move to that driver: the move is held with a message, and the Terminal's mode line shows the
+driver as *still set as a rotary on the controller* until its settings have been written.
+
 The FocuZ B / FocuZ A page is the BJJCZ one with these differences:
 
 - **Type** in place of the fixture pages — one rotary, one type. A job made for a chuck does not run on a roller.
@@ -655,6 +664,9 @@ that rotary (see [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
   stay as they are; beyond it FocuZ asks what moved, the rotary or the sensor (see
   [When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). Pressing **Set Zero** again moves the saved position along with the zero; pressed
   while the position still shows a **~**, it clears the saved position (home once to save it again).
+- **Home A** / **Home B** is done when the controller itself shows the rotary as homed. If the home was stopped, or
+  the controller does not show it as homed, FocuZ says so and nothing about the zero changes. A home that is stopped
+  before it has started is not sent afterwards.
 - Without a sensor there is no Home: set the zero by hand after each controller restart.
 - In a resumed job, FocuZ asks about a rotary's position before the first action that turns it — a rotary action, a
   Rotary Jog or a Home row. A Home row that puts the zero back from the saved sensor position asks nothing.
