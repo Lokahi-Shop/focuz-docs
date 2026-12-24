@@ -115,6 +115,9 @@ focal height + offset — shows in the **lens picker** (label, field size, Z and
 card that appears when you change lens, and in **Lens Corrections** (the picker's **Lens settings…**).
 
 Then **Home & Jog to Lens 0** (on the Motion window) gets you straight back to focus for that lens.
+The lens becomes active only once the controller reports Z homed and at that height. If the move is held or
+stopped on the way (**Jog Hold**, a reset, an alarm), the lens stays inactive, and a run that was waiting for it
+does not start. Select the lens again to finish.
 
 ### Finding focus: the Z Focal Distance
 
