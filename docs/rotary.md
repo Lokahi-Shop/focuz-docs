@@ -207,6 +207,10 @@ nothing more is marked, and the message names the rotary, the move (for example 
 reason. FocuZ then returns the rotary to zero when it can. Check where the part stands before running again. A
 **Stop** you press yourself still ends the job as a stop.
 
+When a rotary action is interrupted and the rotary does not get back to zero (the controller is not connected or not
+ready, or the return itself does not finish), a message says so with the reason. A jog or **Go to Zero** from the
+Motion window that does not finish shows one message with the reason too, and so does a Preview trace.
+
 ### Homing the BJJCZ rotary
 
 A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
