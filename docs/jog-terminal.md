@@ -190,6 +190,7 @@ supports, so the Terminal answers with a one-line reason and **does not send** i
 | `G2`, `G3`, `G38` | arcs and probing aren't supported |
 | `G28`, `G30`, `G28.1`, `G30.1` | the controller keeps no stored positions — use a [saved position](#xy-positioning-saved-positions) or a **Go to Position** action |
 | a line with `Z` and `X` or `Y` on it (for example `G1 X10 Z5`) | Z moves on its own — put the Z move on its own line |
+| a `$J=` jog with no `X`, `Y` or `Z` on it (for example `$J=F100`) | a jog has to name the axis it moves |
 | `M0` | it pauses the controller until a cycle start, which FocuZ doesn't send |
 | `M3`, `M4`, `M5` | the controller has no spindle — use the output commands below |
 | any other G or M number, or a letter the controller doesn't know (`A`, `B`, `C`, `E` …) | not supported by the controller |
@@ -211,7 +212,7 @@ FocuZ sends a line only when every command on it is one the controller accepts:
 | `G17`, `G18`, `G19`, `G40`, `G61`, `G80`, `G91.1` | accepted so a pasted program runs; they change nothing here |
 | `M7`, `M8`, `M9`, `M10`, `M14`, `M15`, `M16`, `M21` | the controller's eight outputs: the plain command switches the output **off**, the same command with `.1` (for example `M8.1`) switches it **on**. One output command per line |
 | `M1`, `M2`, `M30` | `M1` is ignored; `M2` and `M30` end the program and switch every output off |
-| `$J=` jogs | `G21`, `G53`, `G90`, `G91` with `X` / `Y` / `Z`, `F` and `N` only |
+| `$J=` jogs | `G21`, `G53`, `G90`, `G91` with `X` / `Y` / `Z`, `F` and `N` only; a jog names at least one axis |
 
 A number has to match exactly: `G1`, `G01` and `G1.0` are all `G1`, but `G1.5` or `M7.01` is refused.
 A few values are checked too: `F`, `P`, `S`, `T` and `N` can't be negative, and a line can't be longer than
