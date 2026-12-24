@@ -202,6 +202,11 @@ The laser controller counts the rotary's position within a fixed range. Before a
 FocuZ unwinds the part by whole turns first (it ends at the same angle). If that cannot be done, the job stops there
 with a message and nothing more runs.
 
+A rotary move in a job that does not finish stops the job in the same way, on the BJJCZ rotary and on Rotary A / B:
+nothing more is marked, and the message names the rotary, the move (for example the split it was turning to) and the
+reason. FocuZ then returns the rotary to zero when it can. Check where the part stands before running again. A
+**Stop** you press yourself still ends the job as a stop.
+
 ### Homing the BJJCZ rotary
 
 A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
