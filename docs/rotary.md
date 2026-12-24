@@ -213,7 +213,9 @@ Motion window that does not finish shows one message with the reason too, and so
 
 ### Homing the BJJCZ rotary
 
-A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller's rotary input. Tick **Enable rotary
+A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller, on the controller's input for the
+BJJCZ rotary. Each rotary has its own home sensor input there; the tip on **Enable rotary home sensor** names the
+connector. Tick **Enable rotary
 home sensor** on the **Homing** tab of Rotary Settings and set the direction to search, the **Seek** and
 **Slow find** speeds, the **Pull-off** and the **Tolerance** (see
 [When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). **Seek** can't be above the motor's **Max Speed**, and **Slow find** can't
@@ -224,7 +226,8 @@ search takes, because the slow pass is what finds the position. A **Home** butto
 **Home (FocuZ)** action gets a **Home BJJCZ** row.
 
 - Both controllers have to be connected: the laser controller turns the rotary, the motion controller reads the
-  sensor. While one is missing, Home is grayed and its tip says why.
+  sensor. While one is missing, Home is grayed and its tip says why. The motion controller needs firmware build
+  **20261224** or later for this home; on an older build the tip says so.
 - The home turns the part in short moves until the sensor shows, backs off, passes the sensor once slowly, and rests
   one pull-off before it. It may turn the part **more than one full turn**: a turn of searching plus one short move,
   and more when it starts on the sensor and has to back away first.
@@ -252,8 +255,8 @@ search takes, because the slow pass is what finds the position. A **Home** butto
 - While its home runs, the **Home** button reads **Stop**. The home then ends when the move in progress has finished.
   In a job, **Pause** holds the home at the same point. A stop pressed while the rotary is unwinding whole turns
   to make room on the laser controller's position counter lets that turn finish first, then ends as a stop.
-- The sensor input is shared with Rotary A / B, and only the rotary being homed moves. If another rotary is resting
-  on the sensor, the home ends with a message: turn that rotary off the sensor, then home again.
+- Only the rotary being homed moves, and one rotary homes at a time. Each rotary reads its own sensor input, so a
+  Rotary A / B resting on its sensor has no effect on this home.
 
 #### When a home finds the sensor somewhere else
 
@@ -605,7 +608,7 @@ driver is Rotary B**. A driver set as a rotary works in **degrees**; X / Y joggi
 out.
 
 !!! info "What it needs"
-    The motion controller needs firmware build **20261222** or later; on an older build FocuZ says so and offers no
+    The motion controller needs firmware build **20261224** or later; on an older build FocuZ says so and offers no
     rotary features on it. Projects that use Rotary A / B open only in a FocuZ version that has the feature.
 
 ### Setting it up
@@ -669,6 +672,9 @@ remembers where the sensor sits from the zero you set, and puts the zero back fr
 Until a zero has been set or restored, the position shows with a **~**, and **Run** warns before a job that marks on
 that rotary (see [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
 
+- Each rotary has its own home sensor input on the controller: Rotary A's sensor and Rotary B's go to different
+  connectors. The tip on **Enable rotary home sensor** (Rotary Settings ▸ Homing) names the one for the rotary on
+  screen.
 - Fit the sensor's target on the **part side** of any gearing. A home may turn the part up to **one and a half
   turns**.
 - FocuZ saves where the sensor sits on the first home after you press **Set Zero**; later homes check the sensor
