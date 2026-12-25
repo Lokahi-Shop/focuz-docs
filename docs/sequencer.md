@@ -104,6 +104,9 @@ Adding an action opens a picker grouped by purpose:
     Manual mode when the Z axis is off. Run refuses Manual mode while the Z axis is enabled — use Motorized there.
     A Manual change homes nothing, so it does not count as a Home action. The layer tree marks it:
     **Lens Change → L2 (Manual)**.
+- **Resume Job** — start the job partway: from where an interrupted run stopped, or from a slice, pass or action
+  you pick. It is not a step of the job — it sits in its own card above the action list, is never saved with the
+  project, and removes itself when the run it started completes. See [Resume Job](resume-job.md).
 - **Stop** — end the sequence here. Actions after a Stop are kept in the job but do not run, and **Run** does not
   check them: they can have blank boxes, need an axis that is switched off, or need the motion controller, without
   holding the run back. (An action that a **Goto** jumps to past the Stop does run, and is checked.) **Trace** still
@@ -162,7 +165,8 @@ board's rotary port.
 - **Go to Position (FocuZ)** — moves X and Y to one of the [saved positions](jog-terminal.md#xy-positioning-saved-positions)
   you set in the Motion window. Pick the **Position**; picking it ticks **Move X** / **Move Y** for the axes that
   slot holds (untick one to leave that axis where it is). **Raise Z first to MPos** lifts Z out of the way
-  before the move — it starts at the top of Z's travel (your controller's homing pull-off) and never moves Z
+  before the move — a new action starts at this machine's **Z Safe Position**
+  ([Laser Setup ▸ Axis](hardware-setup.md#laser-setup-device-laser-setup)) and never moves Z
   down; Z already higher is left alone. **Return Z after** brings Z back to where it was when the action
   started. The moves run at your controller's homing rate. Everything is checked when you press **Run**: the
   slot must hold each ticked axis, and each moving axis must be enabled and homed (a Home action as action #1
