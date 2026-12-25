@@ -81,6 +81,9 @@ reopen it from the menu at any time.
     in a GRBL Command action can't be held: Pause ends it, and Continue sends the rest and waits for it to
     finish before the sequence goes on.
 
+    While the sequence is paused, nothing more is sent to the controller: the remaining lines of a GRBL
+    Command action or Terminal sublayer, and a Jog or Terminal sublayer that comes next, wait for **Continue**.
+
 ### Motorized axes (Enable X / Y / Z)
 
 Tell FocuZ which axes it drives with the **Enable X / Y / Z** checkboxes — found on
