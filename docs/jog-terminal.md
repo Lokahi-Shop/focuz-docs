@@ -79,7 +79,7 @@ reopen it from the menu at any time.
     sent when you pressed Jog Hold are dropped. A jog step that had already been sent, but that the controller
     had not started yet, is stopped too — the Terminal shows `error:45` for it — and **Resume** finishes it with
     the rest of the jog. If the controller restarts or raises an alarm while the Feedhold window is
-    open, the held move is dropped and **Resume** sends nothing more.
+    open, the held move is dropped: **Resume** no longer finishes it.
 
     In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. The pause card reads
     *paused*, and **Continue** becomes available, when the axis has come to rest; **Cancel** works at once.
