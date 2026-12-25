@@ -119,6 +119,9 @@ The lens becomes active only once the controller reports Z homed and at that hei
 stopped on the way (**Jog Hold**, a reset, an alarm), the lens stays inactive, and a run that was waiting for it
 does not start. Select the lens again to finish.
 
+If the Z home did not start at all (the controller refused it, or the command could not be sent), FocuZ says
+so and the lens stays inactive, even when Z was homed earlier.
+
 The home and the move to a lens start only when nothing else is moving. While another axis is still moving or
 homing, FocuZ says so and leaves Z where it is: wait for the move to end, then choose again.
 
