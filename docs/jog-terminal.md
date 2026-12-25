@@ -76,7 +76,8 @@ reopen it from the menu at any time.
     **Jog Hold**. It stops the move and opens the **Feedhold** window: **Resume** finishes the move, **Stop**
     leaves the axis where it stopped, and closing the window counts as **Stop**. **Stop** works at once;
     **Resume** becomes available when the axis has come to rest. Jog presses that were still waiting to be
-    sent when you pressed Jog Hold are dropped.
+    sent when you pressed Jog Hold are dropped. A jog step the controller itself had not started yet is
+    dropped as well — the Terminal shows `error:45` for it.
 
     In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. The pause card reads
     *paused*, and **Continue** becomes available, when the axis has come to rest; **Cancel** works at once.
@@ -191,10 +192,15 @@ Open **Terminal** to talk to the FocuZ:grbl controller directly. Type a command,
 the output window shows what you sent (`> …`) and the controller's replies. Use it to run G-code, check
 status, or switch accessory outputs (below).
 
-The controller's single keys work here as well: `!` holds, `~` resumes, and `@` releases a hold — the axis
-stays where it stopped and the rest of the held move is discarded. A command the controller was still holding
-or had not finished at that moment is discarded too — the Terminal shows `error:44` for it, and it is not
-carried out.
+The controller's single keys work here as well. `!` does what the **Jog Hold** button does: it holds the
+controller and opens the **Feedhold** window, where **Resume** lets a held move finish and **Stop** leaves the
+axis where it stopped — also when nothing is moving. `~` resumes, and `@` releases a hold — the axis stays
+where it stopped and the rest of the held move is discarded. A command the controller was still holding or had
+not finished at that moment is discarded too — the Terminal shows `error:44` for it, and it is not carried
+out.
+
+If the controller is ever left on hold, **Run** says so instead of starting the sequence: type `~` or `@` here
+first, then press Run again.
 
 Like Jog, the Terminal is its own window and can stay open beside the canvas. Drag its edges to resize it —
 the output area grows with the window so you can watch a long session, and the command box always stays
