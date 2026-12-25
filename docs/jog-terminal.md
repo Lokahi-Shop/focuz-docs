@@ -87,6 +87,8 @@ reopen it from the menu at any time.
     While the sequence is paused, nothing more is sent to the controller: the remaining lines of a GRBL
     Command action or Terminal sublayer, and a Jog or Terminal sublayer that comes next, wait for **Continue**.
     A command that was still waiting to be sent when you pressed **Pause** waits too, and **Cancel** drops it.
+    **Cancel** also drops a command the controller had not finished — an output or a dwell that was waiting for
+    the move to end is not carried out.
 
 ### Motorized axes (Enable X / Y / Z)
 
@@ -189,9 +191,10 @@ Open **Terminal** to talk to the FocuZ:grbl controller directly. Type a command,
 the output window shows what you sent (`> …`) and the controller's replies. Use it to run G-code, check
 status, or switch accessory outputs (below).
 
-Type `@` to release a held controller: the axis stays where it stopped and the rest of the held move is
-discarded. A command the controller was still holding at that moment is discarded too — the Terminal shows
-`error:44` for it, and it is not carried out.
+The controller's single keys work here as well: `!` holds, `~` resumes, and `@` releases a hold — the axis
+stays where it stopped and the rest of the held move is discarded. A command the controller was still holding
+or had not finished at that moment is discarded too — the Terminal shows `error:44` for it, and it is not
+carried out.
 
 Like Jog, the Terminal is its own window and can stay open beside the canvas. Drag its edges to resize it —
 the output area grows with the window so you can watch a long session, and the command box always stays
