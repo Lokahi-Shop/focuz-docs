@@ -58,7 +58,8 @@ true solid.
 
 **An axis won't move / "alarm" after a limit hit.** The FocuZ:grbl controller loses an axis's homed status
 on an alarm. Clear the alarm and **re-home** the axis (Motion window). Position confidence comes from homing —
-see the [open-loop note](jog-terminal.md#manual-jogging).
+see the [open-loop note](jog-terminal.md#manual-jogging). A job that uses the laser alone still runs while the
+controller is in an alarm; a job that moves an axis stops at that move, and a new alarm during a job ends it.
 
 **Air assist / vacuum won't switch.** These run off the controller's [accessory relays](jog-terminal.md#accessory-relays-air-vacuum-more).
 Test the output from the **Terminal** first, and confirm the M-code matches how that relay is wired.

@@ -52,7 +52,8 @@ Full and Single Layer always return the rotary to zero when they finish or are s
 
 Press **Run** to execute the sequence top to bottom. While running, **Run** becomes **Pause** — you can
 **Pause / Resume** or **Cancel**. The button responds to a mouse click only — Space or Enter never presses it,
-so a stray key can't start a run or bring up the pause prompt.
+so a stray key can't start a run or bring up the pause prompt. A **Pause** pressed during the last step of
+a job holds the job before it finishes: **Continue** completes it, **Cancel** ends it as cancelled.
 
 - **Device must be configured** (a `markcfg7` imported) or Run is blocked — see
   [First-run setup](getting-started/first-run.md).
