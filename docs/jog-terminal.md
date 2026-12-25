@@ -71,6 +71,16 @@ reopen it from the menu at any time.
     Home action, or `$H` typed in the Terminal — the jog pad and the lens button are grayed out, and the
     Terminal only sends real-time keys, `$G` and `$X`.
 
+!!! note "While an axis is moving"
+    While a jog or a move typed in the Terminal is under way and no sequence runs, the **Run** button reads
+    **Jog Hold**. It stops the move and opens the **Feedhold** window: **Resume** finishes the move, **Stop**
+    leaves the axis where it stopped, and closing the window counts as **Stop**. Jog presses that were still
+    waiting to be sent when you pressed Jog Hold are dropped.
+
+    In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. A jog command (`$J=`)
+    in a GRBL Command action can't be held: Pause ends it, and Continue sends the rest and waits for it to
+    finish before the sequence goes on.
+
 ### Motorized axes (Enable X / Y / Z)
 
 Tell FocuZ which axes it drives with the **Enable X / Y / Z** checkboxes — found on
