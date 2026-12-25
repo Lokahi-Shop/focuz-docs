@@ -84,6 +84,9 @@ A step is one pass, one slice pass, or one rotary split. The default for new Res
 Preferences ▸ Resume. A Jog sublayer that was cut short is never sent again: FocuZ finishes it to the position
 it was going to, then carries on with the step after it.
 
+After **Pause** and then **Cancel** there is normally no interrupted step: a pause takes hold between steps, so
+the resume starts at the next step and the card does not ask.
+
 ### Setup actions that are skipped
 
 Starting partway skips the actions before the start. The card lists the skipped setup actions — Home, Lens
