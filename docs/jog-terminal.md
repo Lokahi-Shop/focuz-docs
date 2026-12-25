@@ -150,7 +150,7 @@ they're included when you export or import your settings.
 
 The Motion window's **BJJCZ Rotary** strip jogs the rotary axis (it runs on the laser controller, so
 it's live whenever the laser is connected). It's one line: on the left your rotary type (the fixture chosen in
-[Rotary Settings](rotary.md#rotary-settings)), the live position and the jog angle; in the middle **CCW / CW** to jog by
+[Rotary Settings](rotary.md#rotary-settings)), the live position and the jog angle (0.001 – 3600°, up to three decimals); in the middle **CCW / CW** to jog by
 that angle; on the right **Set Zero** to define the current position as zero and **Go to Zero** to rotate back to it. To turn the rotary as a step inside a job, use the **Rotary Jog (BJJCZ)** action in
 the Sequencer (see [Rotary Jog](rotary.md#rotary-jog)). See [Rotary Marking](rotary.md).
 
