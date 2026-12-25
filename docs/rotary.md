@@ -227,7 +227,7 @@ search takes, because the slow pass is what finds the position. A **Home** butto
 
 - Both controllers have to be connected: the laser controller turns the rotary, the motion controller reads the
   sensor. While one is missing, Home is grayed and its tip says why. The motion controller needs firmware build
-  **20261224** or later for this home; on an older build the tip says so.
+  **20261225** or later for this home; on an older build the tip says so.
 - The home turns the part in short moves until the sensor shows, backs off, passes the sensor once slowly, and rests
   one pull-off before it. It may turn the part **more than one full turn**: a turn of searching plus one short move,
   and more when it starts on the sensor and has to back away first.
@@ -608,7 +608,7 @@ driver is Rotary B**. A driver set as a rotary works in **degrees**; X / Y joggi
 out.
 
 !!! info "What it needs"
-    The motion controller needs firmware build **20261224** or later; on an older build FocuZ says so and offers no
+    The motion controller needs firmware build **20261225** or later; on an older build FocuZ says so and offers no
     rotary features on it. Projects that use Rotary A / B open only in a FocuZ version that has the feature.
 
 ### Setting it up
