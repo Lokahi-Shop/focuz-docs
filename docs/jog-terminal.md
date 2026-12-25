@@ -172,6 +172,9 @@ Open **Terminal** to talk to the FocuZ:grbl controller directly. Type a command,
 the output window shows what you sent (`> …`) and the controller's replies. Use it to run G-code, check
 status, or switch accessory outputs (below).
 
+The controller's own messages appear in the output too, in square brackets: for example
+`[MSG:Caution: Unlocked]` after an unlock.
+
 Like Jog, the Terminal is its own window and can stay open beside the canvas. Drag its edges to resize it —
 the output area grows with the window so you can watch a long session, and the command box always stays
 in view along the bottom.
