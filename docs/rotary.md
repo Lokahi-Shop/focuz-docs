@@ -8,24 +8,43 @@ the whole design is on the surface.
 Rotary marking always runs through the [**2D Rotary** action](#the-2d-rotary-action) in the
 Sequencer — the action carries the job's part and split values, so nothing has to be switched
 on or off app-wide. The rotary hardware itself (motor, mode, axis) is configured once under
-**Device ▸ Rotary Setup**.
+**Device ▸ Rotary Settings**.
 
 !!! info "Which controller drives the rotary"
     The rotary runs from your BJJCZ laser controller's expansion axis — no extra hardware. It has been
     tested on the Lite boards (**LMCV4-FIBER-M**, **FBLI-B-LV4**), which have a single expansion axis.
     The less common Standard boards (**LMCV4-FIBER**, without the -M), which have two expansion axes, are untested but should work; FocuZ
-    uses only the first axis. A motorized **Z** for focus works through a FocuZ-compatible Z controller
+    uses only the first axis. A rotary can also run from the FocuZ:grbl motion controller's X or Y driver —
+    see [Rotary A / B](#rotary-a-b-on-the-focuzgrbl-controller). A motorized **Z** for focus works through a FocuZ-compatible Z controller
     (FocuZ:grbl, coming soon), not through the standard laser board's own Z axis.
 
-## Rotary Setup
+## Rotary Settings
 
-Rotary Setup keeps **one settings profile per fixture** — **Chuck**, **Roller** and **Turntable** —
-and each rotary action is tied to one of them: **2D Rotary (Chuck)** runs the Chuck profile, **2D
-Rotary (Roller)** the Roller profile. Set each fixture up once; switching fixtures is just picking
+*(Named **BJJCZ Rotary Settings**, and before that **Rotary Setup**, in earlier versions.)* **Device ▸ Rotary Settings**
+holds every rotary. The **Controller** dropdown at the top picks which one the page shows: **BJJCZ** (the rotary on
+the laser controller), **FocuZ B (X driver)** or **FocuZ A (Y driver)** (a rotary on the FocuZ:grbl motion controller,
+listed while that driver is set as a rotary in Laser Setup ▸ Axis — see
+[Rotary A / B](#rotary-a-b-on-the-focuzgrbl-controller)).
+
+**Save** writes the page on screen right away and the dialog stays open; **Close** closes it. If you change something
+and then pick another tab, another controller or fixture, or close the dialog, FocuZ asks whether to **Save** or
+**Discard changes** first. **Esc** closes the dialog the same way as **Close**.
+
+The rest of this section is the **BJJCZ** page.
+
+Rotary Settings keeps **one settings profile per fixture** — **Chuck**, **Roller** and **Turntable** —
+and each rotary action is tied to one of them: **2D BJJCZ Rotary (Chuck)** runs the Chuck profile, **2D
+BJJCZ Rotary (Roller)** the Roller profile. Set each fixture up once; switching fixtures is just picking
 the matching action. The **Fixture** selector at the top of the dialog chooses which profile the
 page edits — and the fixture selected when you press **Save** becomes **your machine's rotary type**: its
 action is the one offered in the action list, and the Motion window's rotary strip and the Rotary Jog action
-use it. (A project that already contains another fixture's action still runs.) Everything below is per profile.
+use it. The fixture in use is marked **(in use)** in the list, and the note beside it says when a Save would make
+another one your machine's rotary. (A project that already contains another fixture's action still runs.) Everything
+below is per profile.
+
+The settings are on tabs: **Rotary** (Settings, Rotary Behavior and Motor), **Defaults** (Default Values) and
+**Homing** (for a chuck with a home sensor — see [Homing the BJJCZ rotary](#homing-the-bjjcz-rotary); on a Roller or
+Turntable page the tab says that homing is for a chuck).
 
 ### Settings
 
@@ -144,7 +163,7 @@ settings on every split would cost a full rest each time.
     or Rotary-panel Repeat.
 
 !!! note "Save or Cancel, and the ranges"
-    Rotary Setup keeps your changes only when you press **Save**; **Cancel** (or Esc, or ✕) leaves every
+    Rotary Settings keeps your changes only when you press **Save**; **Cancel** (or Esc, or ✕) leaves every
     profile as it was. Each box keeps to its range — a value past it changes to the nearest limit on Enter
     or when you leave the box. An **empty box turns red** and **Save** stays unavailable until it is
     filled (the **Default Values** boxes may stay empty — that means no default). **Ramp Min** may not be
@@ -179,24 +198,130 @@ controller is connected): jog **CCW / CW** by the set angle, **Set Zero** to def
 position as zero, and **Go to Zero** to rotate back to it at the Return Spd — with a live
 position readout. See [Motion, Homing & Terminal](jog-terminal.md).
 
+The laser controller counts the rotary's position within a fixed range. Before a job whose turns would run past it,
+FocuZ unwinds the part by whole turns first (it ends at the same angle). If that cannot be done, the job stops there
+with a message and nothing more runs.
+
+A rotary move in a job that does not finish stops the job in the same way, on the BJJCZ rotary and on Rotary A / B:
+nothing more is marked, and the message names the rotary, the move (for example the split it was turning to) and the
+reason. FocuZ then returns the rotary to zero when it can. Check where the part stands before running again. A
+**Stop** you press yourself still ends the job as a stop.
+
+When a rotary action is interrupted and the rotary does not get back to zero (the controller is not connected or not
+ready, or the return itself does not finish), a message says so with the reason. A jog or **Go to Zero** from the
+Motion window that does not finish shows one message with the reason too, and so does a Preview trace.
+
+### Homing the BJJCZ rotary
+
+A chuck can have a **home sensor** wired to the FocuZ:grbl motion controller, on the controller's input for the
+BJJCZ rotary. Each rotary has its own home sensor input there; the tip on **Enable rotary home sensor** names the
+connector. Tick **Enable rotary
+home sensor** on the **Homing** tab of Rotary Settings and set the direction to search, the **Seek** and
+**Slow find** speeds, the **Pull-off** and the **Tolerance** (see
+[When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). **Seek** can't be above the motor's **Max Speed**, and **Slow find** can't
+be above **Seek**. The largest **Pull-off** the box takes follows the rotary's steps per part turn (Steps/Rot × Gear
+Ratio): 180° up to about 25,700 steps per turn, less above that (about 71° at 40,000 steps), and none above about
+62,500 steps per turn, where this home can't be used. Seek starts at 1000 pulses/sec (or at Max Speed when that is lower): it only decides how long the
+search takes, because the slow pass is what finds the position. A **Home** button then shows on the BJJCZ Rotary strip, between **CW** and **Set Zero**, and the
+**Home (FocuZ)** action gets a **Home BJJCZ** row.
+
+- Both controllers have to be connected: the laser controller turns the rotary, the motion controller reads the
+  sensor. While one is missing, Home is grayed and its tip says why. The motion controller needs firmware build
+  **20261225** or later for this home; on an older build the tip says so.
+- The home turns the part in short moves until the sensor shows, backs off, passes the sensor once slowly, and rests
+  one pull-off before it. It may turn the part **more than one full turn**: a turn of searching plus one short move,
+  and more when it starts on the sensor and has to back away first.
+- The slow pass's reading is confirmed one step at a time with the part at rest. If the sensor does not show there,
+  the home looks for it again in small steps; if it still does not show, the home ends with a message and nothing is
+  saved or changed.
+- Your **zero** is kept. Home once after pressing **Set Zero**: FocuZ remembers where the sensor sits from that zero,
+  and puts the zero back from it the next time you home after the laser controller was reconnected. Later homes
+  check the sensor against that saved position (see below).
+- With the home sensor enabled, the strip's position shows with a **~** until a zero has been set or put back
+  since the laser controller connected. (Without a home sensor the position always shows plain.) A **Home** pressed in the Motion window while there is no zero and no saved sensor position ends with a message
+  saying what to do: turn the part to where your job starts, press **Set Zero**, then press **Home** once more.
+  A **Home** pressed there that should have put the zero back from the saved sensor position, and could not, ends
+  with a message that says why; the **~** stays. Press **Home** again, or turn the part to where your job starts and
+  press **Set Zero**.
+  While the **~** shows, **Run** warns before a job that marks on this rotary (see
+  [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
+- Pressing **Set Zero** again moves the saved sensor position along with the zero. If you press it while the
+  zero was not known yet (after a reconnect, before a home), the saved sensor position is cleared: home once to
+  save it again. If the saved sensor position cannot be written to disk at a Set Zero, FocuZ says so: the new one is
+  in use until FocuZ closes, and after a restart you set the zero again.
+- The zero belongs to the fixture it was set on. Changing the machine's rotary type in Rotary Settings (for example
+  from the chuck to a roller) marks the zero as not set, and a **Set Zero** made on another type leaves the chuck's
+  saved sensor position alone. Back on the chuck, **Home** puts its zero back from the saved sensor position.
+- While its home runs, the **Home** button reads **Stop**. The home then ends when the move in progress has finished.
+  In a job, **Pause** holds the home at the same point. A stop pressed while the rotary is unwinding whole turns
+  to make room on the laser controller's position counter lets that turn finish first, then ends as a stop.
+- Only the rotary being homed moves, and one rotary homes at a time. Each rotary reads its own sensor input, so a
+  Rotary A / B resting on its sensor has no effect on this home.
+
+#### When a home finds the sensor somewhere else
+
+Once FocuZ has saved where the sensor sits from your zero, every later home made while the zero is known is a
+check: the sensor should be found at the saved position. This is the same for the BJJCZ rotary and Rotary A / B.
+
+- Found within the **Tolerance** on the Homing tab, nothing changes.
+- Found farther away, something has moved since the position was saved, and FocuZ asks what:
+    - **The rotary moved** (the motor lost steps, or the chuck slipped): the zero is put back from the sensor.
+    - **The sensor moved** (the sensor or its target was adjusted): your zero stays, and the sensor's new position
+      is saved.
+    - **Decide later** leaves both as they are, and the next home asks again.
+- The question shows after **Home** in the Motion window and after a home typed in the Terminal. At a rotary row of a
+  **Home (FocuZ)** action it holds the job, with the laser off and the rotary at rest, until it is answered;
+  **Stop the job** takes the place of Decide later there.
+- It does not show on the first home after **Set Zero** (that home saves the position), nor on a home after the
+  controller was reconnected or restarted (that home puts the zero back).
+- If a rotary row of a **Home (FocuZ)** action was to put the zero back and could not (the log says why), the job is
+  held in the same way and asks **Continue** or **Stop the job**. Continue marks from a zero that is not the one
+  you set.
+- If your answer could not be carried out (for example the controller restarted, or did not confirm the corrected
+  position), FocuZ says why and what state the zero is in: unchanged, possibly moved by the difference, or no
+  longer set. It then offers **Home again**: only that rotary homes again and its sensor is checked again (a zero
+  that is no longer set is put back from the saved sensor position). In a job the job then moves on; **Continue**
+  goes on with the zero as it is, and **Stop the job** ends the run. Outside a job the other choice is
+  **Leave as it is**.
+- If the sensor's new position could not be written to disk, FocuZ says so: the new position is in use until
+  FocuZ closes, and the old one is back after that.
+
+**Tolerance** is a whole number of the rotary's own motor steps: one step is one pulse to the driver (a microstep),
+as counted in **Steps/Rot**. It starts at **1** for Rotary A / B and **3** for the BJJCZ rotary. **0** asks at any
+difference.
+
+- Rotary A / B: the controller notes the very step the sensor trips on, and a sensor that trips near the edge of a
+  step can read one step either way.
+- BJJCZ rotary: a slow pass over the sensor finds it to within a few steps, then the home goes back and walks
+  those few steps one at a time, so it knows the very step. Each home's log line says how closely the sensor was
+  read (*sensor found: within N steps*). If the single steps could not settle it, a difference no larger than that
+  N is only written to the log: the home cannot tell a difference that small, so it does not ask.
+
+Under the box, the Homing tab shows the Tolerance in degrees and what the last checked home found, for example
+*Last home (2:32 PM): sensor found 2 steps (0.045°) from its saved position*. It covers the homes made since FocuZ
+started. When a BJJCZ home read the sensor to more than one step, the line says to how many, and after a
+*what moved?* answer it says what was done. On a Roller or Turntable page, which cannot home, these lines are blank.
+
+If a home still asks when nothing has moved, raise the Tolerance to a little above the difference shown there.
+
 **Import Rotary from markcfg7…** pulls rotary parameters from an existing `markcfg7` file, the
 same way as the main [device import](hardware-setup.md). The Device Setup Wizard window
-([first-run setup](getting-started/first-run.md)) offers the same import in its Rotary Setup
+([first-run setup](getting-started/first-run.md)) offers the same import in its Rotary Settings
 section — including reusing the device's own `markcfg7` — so a rotary can be configured during
 first run.
 
 ## The 2D Rotary action
 
-The **2D Rotary (Chuck)** and **2D Rotary (Roller)** actions (Sequencer › Marking › **Rotary**) are
+The **2D BJJCZ Rotary (Chuck)** and **2D BJJCZ Rotary (Roller)** actions (Sequencer › Marking › **BJJCZ Rotary**; named **2D Rotary (Chuck)** / **(Roller)** in earlier versions) are
 a 2D Import that marks through the rotary engine — the only way a job runs on the rotary. Pick
-the one for the fixture on the bench: each runs its own Rotary Setup profile (the chuck action
-uses chuck math, the roller action roller math), and the one for your rotary type (Rotary Setup) is listed. Both carry
+the one for the fixture on the bench: each runs its own Rotary Settings profile (the chuck action
+uses chuck math, the roller action roller math), and the one for your rotary type (Rotary Settings) is listed. Both carry
 the same **Rotary** section above their content:
 
 - **Part Diameter / Max Split Size / Number of Splits / Overlap** — the job's own values, saved
   with the project and set **once for the whole action** in the Rotary section that sits above
   the layers: one part per action, shared by everything the action marks. Values pre-fill from
-  the Rotary Setup defaults when the action is created; fields with no default start blank.
+  the Rotary Settings defaults when the action is created; fields with no default start blank.
   **Diameter, a split, and overlap are required** — the run and trace are blocked, with a message
   naming the missing field, until they're entered (an overlap of 0 counts as entered). Different
   actions (or different projects) can target different parts without touching the device setup.
@@ -241,7 +366,7 @@ the same **Rotary** section above their content:
   on its own, or a **Jog** / **Terminal** that fires once between revolutions. See
   [Sublayers in rotary jobs](#sublayers-in-rotary-jobs).
 
-Rotation axis, mode, motor settings, and the split-quality options still come from Rotary Setup — the
+Rotation axis, mode, motor settings, and the split-quality options still come from Rotary Settings — the
 action carries only the job values. Because rotary is per-action, nothing is left switched on
 afterward — other actions and later jobs are unaffected.
 
@@ -377,7 +502,7 @@ it runs:
 | the **group** | **+ Sublayer** on the group's header (pick it with the **▼** beside **+ Layer**) | **per revolution** — after the group's layers have gone round | Mark, Jog, Terminal |
 
 **+ Sub** on a layer is shown once **Enable sublayers on layers** is ticked in
-[Rotary Setup](#rotary-behavior) (it is off by default); **+ Sublayer** on the group is always there.
+[Rotary Settings](#rotary-behavior) (it is off by default); **+ Sublayer** on the group is always there.
 
 ### Layer sublayers
 
@@ -465,7 +590,7 @@ where the seams fall. Nothing restarts at a split.
 
 ## Chuck vs. Roller
 
-Each is a **fixture profile** in Rotary Setup with its own action:
+Each is a **fixture profile** in Rotary Settings with its own action:
 
 - **Chuck** — the part is gripped and rotated directly. One motor rotation (through the gear
   ratio) is one part rotation, regardless of part size. Backlash compensation lives here.
@@ -475,11 +600,104 @@ Each is a **fixture profile** in Rotary Setup with its own action:
 - **Turntable** — a profile for a part that spins about the beam axis; its motor settings drive
   the **Rotary Jog** action today, and its marking action is on the roadmap.
 
+## Rotary A / B on the FocuZ:grbl controller
+
+A rotary can also run from the **FocuZ:grbl motion controller**, on its **X** or **Y** motor driver, in place of the
+laser controller's expansion axis. The letters are fixed: a rotary on the **Y driver is Rotary A**, one on the **X
+driver is Rotary B**. A driver set as a rotary works in **degrees**; X / Y jogging, homing and saved positions leave it
+out.
+
+!!! info "What it needs"
+    The motion controller needs firmware build **20261225** or later; on an older build FocuZ says so and offers no
+    rotary features on it. Projects that use Rotary A / B open only in a FocuZ version that has the feature.
+
+### Setting it up
+
+1. Plug the rotary's motor into the motion controller's X or Y driver. If a linear stage was on that driver, park it
+   **off its limit switches** before unplugging it.
+2. Open **Device ▸ Laser Setup ▸ Axis** and tick **Rotary on X** or **Rotary on Y**.
+3. The first time, FocuZ asks for the rotary's **Type** (Chuck or Roller) and how to start: **Import from BJJCZ**
+   copies your BJJCZ rotary settings of that type (the homing settings are this rotary's own and are not imported),
+   **Manual** starts from defaults. **Cancel** leaves the box unticked.
+4. **Rotary Settings** opens on that rotary (the button beside the tick opens it too, and so does
+   **Device ▸ Rotary Settings** with its **Controller** dropdown). Press **Save** there, then **Close**.
+5. Press **Save** in Laser Setup: that saves the tick, and the rotary's settings then go to the controller. From then
+   on, a **Save** in Rotary Settings writes that rotary's settings to the controller right away.
+
+Un-ticking a driver sets it back to a linear axis on the controller as well. Until the controller has taken that,
+FocuZ sends no X / Y move to that driver: the move is held with a message, and the Terminal's mode line shows the
+driver as *still set as a rotary on the controller* until its settings have been written.
+
+The FocuZ B / FocuZ A page is the BJJCZ one with these differences:
+
+- **Type** in place of the fixture pages — one rotary, one type. A job made for a chuck does not run on a roller.
+- **Axle direction: along X / along Y** — the direction the rotary's axle lies in the laser's field. It is not the
+  driver the motor is on.
+- **Max Speed** and **Return Spd** stop at **25600** pulses per second, and **Ramp Min** is not shown (the motion
+  controller always ramps from rest). An imported speed above 21333 comes in as 21333.
+- **Return to 0 — by the shortest way**: off, a return unwinds every turn the part made; on, the rotary goes to the
+  nearest whole turn. Leave it off when a cable or hose turns with the part.
+- A **Homing** tab (chuck only): **Enable rotary home sensor**, the direction to search (**Search toward**), **Seek**
+  and **Slow find** speeds, the **Pull-off** in degrees and the **Tolerance** (see
+  [When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). The pull-off has to
+  take at least 0.1 s at the seek speed. **Search toward** is a setting of its own: it does not follow **Invert
+  Direction**, and an import does not change it.
+- **Save** checks that the motion controller can hold the values. A combination it cannot — for example **Max Speed**
+  25600 with an **Accel** of 0 or 1 ms at 3200 steps per turn — is refused, and the message names the box to change.
+
+!!! warning "Check Steps/Rot after an import"
+    After **Import from BJJCZ** the **Steps/Rot** box is highlighted. It is right only when the motor is on a driver
+    with the **same microstep setting** as before; when the motor moved to a different driver, enter that driver's
+    value. Steps/Rot also sets the real speed. **Check it:** jog 360° in the Motion window — the part must make exactly
+    one turn.
+
+!!! note "FocuZ holds the rotary's controller values"
+    FocuZ writes the rotary's values to the motion controller on Save, when it connects and when a job or trace starts
+    (once at the start, before anything runs, and again as each Rotary A / B action begins).
+    A rotary value changed in the Terminal is replaced the next time. One controller used from two PCs follows
+    whichever connected last.
+
+### Actions
+
+With a driver ticked, the action list gains a **FocuZ Rotary** group: **2D Rotary A / B** and **2D Grid A / B** (2D
+Grid is a chuck action), and **Rotary Jog A / B** under Motion. They work like the BJJCZ actions described on this
+page; the BJJCZ ones are now listed as **2D BJJCZ Rotary (Chuck)** and **2D BJJCZ Rotary (Roller)** under **BJJCZ
+Rotary**. Existing projects open unchanged.
+
+### Homing and zero
+
+The rotary's **zero** is where you press **Set Zero** in the Motion window. With a home sensor fitted, **Home A** /
+**Home B** (Motion window, and rows in the **Home (FocuZ)** action) finds the sensor and keeps your zero: FocuZ
+remembers where the sensor sits from the zero you set, and puts the zero back from it after the controller restarts.
+Until a zero has been set or restored, the position shows with a **~**, and **Run** warns before a job that marks on
+that rotary (see [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
+
+- Each rotary has its own home sensor input on the controller: Rotary A's sensor and Rotary B's go to different
+  connectors. The tip on **Enable rotary home sensor** (Rotary Settings ▸ Homing) names the one for the rotary on
+  screen.
+- Fit the sensor's target on the **part side** of any gearing. A home may turn the part up to **one and a half
+  turns**.
+- FocuZ saves where the sensor sits on the first home after you press **Set Zero**; later homes check the sensor
+  against that saved position. Within the **Tolerance** on the rotary's Homing tab your zero and the saved position
+  stay as they are; beyond it FocuZ asks what moved, the rotary or the sensor (see
+  [When a home finds the sensor somewhere else](#when-a-home-finds-the-sensor-somewhere-else)). Pressing **Set Zero** again moves the saved position along with the zero; pressed
+  while the position still shows a **~**, it clears the saved position (home once to save it again).
+- **Home A** / **Home B** is done when the controller itself shows the rotary as homed. If the home was stopped, or
+  the controller does not show it as homed, FocuZ says so and nothing about the zero changes. A home that is stopped
+  before it has started is not sent afterwards.
+- A **Home** pressed in the Motion window that should have put the zero back from the saved sensor position, and
+  could not, ends with a message that says why; the **~** stays. Press **Home** again, or turn the part to where
+  your job starts and press **Set Zero**. (In a job, a Home row asks whether to continue or stop instead.)
+- Without a sensor there is no Home: set the zero by hand after each controller restart.
+- In a resumed job, FocuZ asks about a rotary's position before the first action that turns it — a rotary action, a
+  Rotary Jog or a Home row. A Home row that puts the zero back from the saved sensor position asks nothing.
+- In the Home action the rotary rows are **Home BJJCZ**, **Home B**, **Home A**, and they home in that order.
+
 ## Rotary Jog
 
 **Rotary Jog (BJJCZ)** (Sequencer › Motion) turns the part as a step inside a sequence — between
 marks, or to present the next face. The action shows your machine's **rotary type** (set in Rotary
-Setup — its profile's motor settings apply); choose **Rotation (degrees)** or **Distance (mm)** of part
+Settings — its profile's motor settings apply); choose **Rotation (degrees)** or **Distance (mm)** of part
 surface, the direction, and the amount. A distance needs the part's diameter — enter it on the
 action, or leave it blank to use the profile's Part Ø default. The live jog strip on the Motion window
 shows the same rotary type.

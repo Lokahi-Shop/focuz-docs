@@ -66,10 +66,11 @@ lens you're configuring.
 
 ## Laser Setup (Device ▸ Laser Setup)
 
-The full device configuration screen, on two tabs. **Laser** holds **Configuration** (what the machine is)
-and **Timing Defaults** (this machine's default delay and jump values). **Axis** holds the motorized-axis
-settings: Enable X / Y / Z and the positioning mode a run leaves the motion controller in (Absolute, G90, is the
-default and the recommended choice).
+The full device configuration screen, on three tabs. **Laser** holds **Configuration** (what the machine is).
+**Timing** holds **Timing Defaults** (this machine's default delay and jump values). **Axis** holds the motorized-axis
+settings: Enable X / Y / Z, the positioning mode a run leaves the motion controller in (Absolute, G90, is the
+default and the recommended choice), and **Rotary on X / Rotary on Y** with a **Rotary A / B Settings** button for a
+rotary driven by the motion controller (see [Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller)).
 
 !!! note "Save or Cancel"
     Nothing you change here is kept until you press **Save** — not the boxes, the galvo and mirror choices,
@@ -200,13 +201,14 @@ saved settings).
 
 ## Rotary
 
-Rotary-axis configuration lives under **Device ▸ Rotary Setup** and is covered in
+Configuration of a rotary on the laser controller lives under **Device ▸ Rotary Settings**; a rotary on the
+motion controller's X or Y driver is set up under **Laser Setup ▸ Axis**. Both are covered in
 [Rotary Marking](rotary.md).
 
 ## Backing up and moving your setup (Device ▸ Export / Import All Settings)
 
 **Export All Settings…** saves every device setting and preference into one `.focuzsettings` file —
-Laser Setup, timings, lens corrections, lens names and focal heights, Rotary Setup, Trace Settings,
+Laser Setup, timings, lens corrections, lens names and focal heights, Rotary Settings, Trace Settings,
 BJJCZ IO, Power Map, Test Grid defaults and your Preferences — plus a copy of each lens's `.cor` file.
 Your license, recent files, the Library and your projects are not included — nor the update-check choice
 (License ▸ Software Updates), which stays as it is on each computer.
