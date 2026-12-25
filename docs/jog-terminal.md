@@ -189,8 +189,9 @@ Open **Terminal** to talk to the FocuZ:grbl controller directly. Type a command,
 the output window shows what you sent (`> …`) and the controller's replies. Use it to run G-code, check
 status, or switch accessory outputs (below).
 
-The controller's single-key commands work here too: `?` (status), `!` (hold), `~` (resume) and `@`
-(release a hold and discard the rest of the held move — the axis stays where it stopped).
+Type `@` to release a held controller: the axis stays where it stopped and the rest of the held move is
+discarded. A command the controller was still holding at that moment is discarded too — the Terminal shows
+`error:44` for it, and it is not carried out.
 
 Like Jog, the Terminal is its own window and can stay open beside the canvas. Drag its edges to resize it —
 the output area grows with the window so you can watch a long session, and the command box always stays
