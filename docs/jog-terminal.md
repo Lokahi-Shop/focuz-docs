@@ -76,14 +76,16 @@ reopen it from the menu at any time.
     **Jog Hold**. It stops the move and opens the **Feedhold** window: **Resume** finishes the move, **Stop**
     leaves the axis where it stopped, and closing the window counts as **Stop**. **Stop** works at once;
     **Resume** becomes available when the axis has come to rest. Jog presses that were still waiting to be
-    sent when you pressed Jog Hold are dropped. A jog step the controller itself had not started yet is
-    dropped as well — the Terminal shows `error:45` for it.
+    sent when you pressed Jog Hold are dropped. A jog step that had already been sent, but that the controller
+    had not started yet, is stopped too — the Terminal shows `error:45` for it — and **Resume** finishes it with
+    the rest of the jog.
 
     In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. The pause card reads
     *paused*, and **Continue** becomes available, when the axis has come to rest; **Cancel** works at once.
     A jog command (`$J=`)
     in a GRBL Command action can't be held: Pause ends it, and Continue sends the rest and waits for it to
-    finish before the sequence goes on.
+    finish before the sequence goes on. With a long list of jog commands, Continue finishes every step that
+    had already been sent, and the sequence carries on from there.
 
     While the sequence is paused, nothing more is sent to the controller: the remaining lines of a GRBL
     Command action or Terminal sublayer, and a Jog or Terminal sublayer that comes next, wait for **Continue**.
@@ -199,6 +201,9 @@ where it stopped and the rest of the held move is discarded. A command the contr
 not finished at that moment is discarded too — the Terminal shows `error:44` for it, and it is not carried
 out.
 
+Type these keys on a line of their own. A line that has `!`, `~` or `@` next to a command is not sent, and the
+Terminal says so.
+
 If the controller is ever left on hold, **Run** says so instead of starting the sequence: type `~` or `@` here
 first, then press Run again.
 
@@ -223,7 +228,8 @@ supports, so the Terminal answers with a one-line reason and **does not send** i
 
 The same rules apply to **GRBL - Command** actions and **Terminal** sublayers: a job containing one of
 these lines is stopped at **Run** with the line and the reason listed, so you can correct it.
-In a job, homing (`$H…`) and controller settings are refused too — use a **Home** action to home. Everything
+In a job, homing (`$H…`) and controller settings are refused too — use a **Home** action to home. So is a
+line that contains `!`, `~` or `@`: a sequence is paused with **Pause**, not from one of its own lines. Everything
 else — moves, `G53`, `G90` / `G91`, `$J=` jogs, M-codes, queries — is sent as typed. In the Terminal itself,
 homing and the other settings are sent as typed. A `G53` line is a move to a **machine** position (G90 / G91
 don't apply to it), and counts as an absolute move for the [homing check](#terminal).
