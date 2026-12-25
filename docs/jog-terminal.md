@@ -78,7 +78,8 @@ reopen it from the menu at any time.
     **Resume** becomes available when the axis has come to rest. Jog presses that were still waiting to be
     sent when you pressed Jog Hold are dropped. A jog step that had already been sent, but that the controller
     had not started yet, is stopped too — the Terminal shows `error:45` for it — and **Resume** finishes it with
-    the rest of the jog.
+    the rest of the jog. If the controller restarts or raises an alarm while the Feedhold window is
+    open, the held move is dropped and **Resume** sends nothing more.
 
     In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. The pause card reads
     *paused*, and **Continue** becomes available, when the axis has come to rest; **Cancel** works at once.
@@ -92,6 +93,9 @@ reopen it from the menu at any time.
     A command that was still waiting to be sent when you pressed **Pause** waits too, and **Cancel** drops it.
     **Cancel** also drops a command the controller had not finished — an output or a dwell that was waiting for
     the move to end is not carried out.
+
+    If the sequence ends while the pause card is up — after a controller alarm or restart, or a lost
+    connection — the card closes with it, and a held move is dropped as with **Cancel**.
 
 ### Motorized axes (Enable X / Y / Z)
 
