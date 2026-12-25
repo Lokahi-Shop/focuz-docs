@@ -74,10 +74,13 @@ reopen it from the menu at any time.
 !!! note "While an axis is moving"
     While a jog or a move typed in the Terminal is under way and no sequence runs, the **Run** button reads
     **Jog Hold**. It stops the move and opens the **Feedhold** window: **Resume** finishes the move, **Stop**
-    leaves the axis where it stopped, and closing the window counts as **Stop**. Jog presses that were still
-    waiting to be sent when you pressed Jog Hold are dropped.
+    leaves the axis where it stopped, and closing the window counts as **Stop**. **Stop** works at once;
+    **Resume** becomes available when the axis has come to rest. Jog presses that were still waiting to be
+    sent when you pressed Jog Hold are dropped.
 
-    In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. A jog command (`$J=`)
+    In a sequence, **Pause** holds a move the same way and **Continue** lets it go on. The pause card reads
+    *paused*, and **Continue** becomes available, when the axis has come to rest; **Cancel** works at once.
+    A jog command (`$J=`)
     in a GRBL Command action can't be held: Pause ends it, and Continue sends the rest and waits for it to
     finish before the sequence goes on.
 
