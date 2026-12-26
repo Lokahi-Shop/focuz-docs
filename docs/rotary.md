@@ -162,9 +162,9 @@ settings on every split would cost a full rest each time.
     the layer's passes run on the split instead; the box then goes away. For new work, use the group
     or Rotary-panel Repeat.
 
-!!! note "Save or Cancel, and the ranges"
-    Rotary Settings keeps your changes only when you press **Save**; **Cancel** (or Esc, or ✕) leaves every
-    profile as it was. Each box keeps to its range — a value past it changes to the nearest limit on Enter
+!!! note "Save, Close, and the ranges"
+    Rotary Settings keeps your changes only when you press **Save**. **Close** (or Esc, or ✕) asks whether to
+    **Save** or **Discard changes** when the page has a change that was not saved. Each box keeps to its range — a value past it changes to the nearest limit on Enter
     or when you leave the box. An **empty box turns red** and **Save** stays unavailable until it is
     filled (the **Default Values** boxes may stay empty — that means no default). **Ramp Min** may not be
     above **Max Speed**.
@@ -179,8 +179,11 @@ settings on every split would cost a full rest each time.
     | Stitch | 0 – 5 mm |
     | Gap (seam-aware) | 0.01 – 100 mm |
     | Steps/Rot | 1 – 1 000 000 (whole steps) |
-    | Ramp Min / Max Speed / Return Spd | 1 – 65535 pulses/sec |
+    | Ramp Min / Max Speed / Return Spd | 1 – 65535 pulses/sec (Rotary A / B: Max Speed and Return Spd 1 – 25600, no Ramp Min) |
     | Accel | 0 – 65535 ms |
+    | Homing ▸ Seek / Slow find | 1 – 65535 pulses/sec, whole numbers (Rotary A / B: 1 – 25600) |
+    | Homing ▸ Pull-off | 0.1 – 180° (BJJCZ: less on a rotary with many steps per turn — see [Homing the BJJCZ rotary](#homing-the-bjjcz-rotary)) |
+    | Homing ▸ Tolerance | 0 – 100000 motor steps, whole numbers |
 
 ### Motor
 
@@ -617,7 +620,8 @@ out.
    **off its limit switches** before unplugging it.
 2. Open **Device ▸ Laser Setup ▸ Axis** and tick **Rotary on X** or **Rotary on Y**.
 3. The first time, FocuZ asks for the rotary's **Type** (Chuck or Roller) and how to start: **Import from BJJCZ**
-   copies your BJJCZ rotary settings of that type (the homing settings are this rotary's own and are not imported),
+   copies your BJJCZ rotary settings of that type (the homing settings and the Motion window's jog amount are this
+   rotary's own and are not imported),
    **Manual** starts from defaults. **Cancel** leaves the box unticked.
 4. **Rotary Settings** opens on that rotary (the button beside the tick opens it too, and so does
    **Device ▸ Rotary Settings** with its **Controller** dropdown). Press **Save** there, then **Close**.
@@ -653,7 +657,8 @@ The FocuZ B / FocuZ A page is the BJJCZ one with these differences:
 
 !!! note "FocuZ holds the rotary's controller values"
     FocuZ writes the rotary's values to the motion controller on Save, when it connects and when a job or trace starts
-    (once at the start, before anything runs, and again as each Rotary A / B action begins).
+    (once at the start, before anything runs, and again as each Rotary A / B action begins). A trace checks only the
+    rotaries of the actions it traces; the rotary rows of a **Home (FocuZ)** action are checked when the job runs.
     A rotary value changed in the Terminal is replaced the next time. One controller used from two PCs follows
     whichever connected last.
 
@@ -701,6 +706,12 @@ Settings — its profile's motor settings apply); choose **Rotation (degrees)** 
 surface, the direction, and the amount. A distance needs the part's diameter — enter it on the
 action, or leave it blank to use the profile's Part Ø default. The live jog strip on the Motion window
 shows the same rotary type.
+
+Jogs add up to the exact angle. A rotary stands on whole motor steps, so one jog can end a fraction of a step from
+the angle asked for; the next jog starts from the angle the one before it aimed at, not from the rounded place. A job
+that indexes a part with 36 jogs of 10° ends after exactly one turn. This holds while the rotary still stands where
+the last jog left it: after a marking action, **Go to Zero**, **Set Zero** or a home, the next jog starts from where
+the rotary stands. It is the same for the BJJCZ rotary and Rotary A / B, in a job and on the Motion window's strips.
 
 ## See also
 
