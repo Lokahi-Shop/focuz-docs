@@ -710,8 +710,13 @@ shows the same rotary type.
 Jogs add up to the exact angle. A rotary stands on whole motor steps, so one jog can end a fraction of a step from
 the angle asked for; the next jog starts from the angle the one before it aimed at, not from the rounded place. A job
 that indexes a part with 36 jogs of 10° ends after exactly one turn. This holds while the rotary still stands where
-the last jog left it: after a marking action, **Go to Zero**, **Set Zero** or a home, the next jog starts from where
-the rotary stands. It is the same for the BJJCZ rotary and Rotary A / B, in a job and on the Motion window's strips.
+the last jog left it and its zero is the same one: after **Set Zero**, a home that puts the zero back, or anything that
+leaves the rotary at another angle (a marking action, **Go to Zero**), the next jog starts from where the rotary
+stands. It is the same for the BJJCZ rotary and Rotary A / B, in a job and on the Motion window's strips.
+
+A jog starts from the position the rotary reports. If the laser controller does not report it, the jog is not made:
+a **Rotary Jog (BJJCZ)** action stops the job and says why, the Motion window's strip shows a message, and the strip's
+position reads **--** until the next reading.
 
 ## See also
 
