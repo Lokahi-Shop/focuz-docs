@@ -28,7 +28,7 @@ listed while that driver is set as a rotary in Laser Setup ▸ Axis — see
 
 **Save** writes the page on screen right away and the dialog stays open; **Close** closes it. If you change something
 and then pick another tab, another controller or fixture, or close the dialog, FocuZ asks whether to **Save** or
-**Discard changes** first. **Esc** closes the dialog the same way as **Close**.
+**Discard changes** first; **Cancel** keeps you on the page with the change. **Esc** closes the dialog the same way as **Close**.
 
 The rest of this section is the **BJJCZ** page.
 
@@ -164,7 +164,7 @@ settings on every split would cost a full rest each time.
 
 !!! note "Save, Close, and the ranges"
     Rotary Settings keeps your changes only when you press **Save**. **Close** (or Esc, or ✕) asks whether to
-    **Save** or **Discard changes** when the page has a change that was not saved. Each box keeps to its range — a value past it changes to the nearest limit on Enter
+    **Save** or **Discard changes** (or **Cancel**, to stay) when the page has a change that was not saved. Each box keeps to its range — a value past it changes to the nearest limit on Enter
     or when you leave the box. An **empty box turns red** and **Save** stays unavailable until it is
     filled (the **Default Values** boxes may stay empty — that means no default). **Ramp Min** may not be
     above **Max Speed**.
