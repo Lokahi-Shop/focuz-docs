@@ -196,7 +196,7 @@ settings on every split would cost a full rest each time.
 
 ### Jogging the rotary
 
-Live rotary motion lives on the **Jog** card's **BJJCZ Rotary** strip (available while the
+Live rotary motion lives on the **BJJCZ Rotary** strip of the **Motion** window (available while the
 controller is connected): jog **CCW / CW** by the set angle, **Set Zero** to define the current
 position as zero, and **Go to Zero** to rotate back to it at the Return Spd — with a live
 position readout. See [Motion, Homing & Terminal](jog-terminal.md).
@@ -661,6 +661,11 @@ The FocuZ B / FocuZ A page is the BJJCZ one with these differences:
     rotaries of the actions it traces; the rotary rows of a **Home (FocuZ)** action are checked when the job runs.
     A rotary value changed in the Terminal is replaced the next time. One controller used from two PCs follows
     whichever connected last.
+
+A very long move is made in legs. When a move's target is more than 1,000,000 motor steps from where the motion
+controller counts from — **Go to Zero** after many turns one way, or one jog of many turns on a rotary with a high
+step count — the rotary stops briefly between legs and then goes on to the same target. At 16,000 steps per turn a
+leg is about 63 turns; at 320,000 it is 3 turns. The laser is off during every rotary move, so a mark is not affected.
 
 ### Actions
 
