@@ -701,7 +701,7 @@ that rotary (see [Rotary zero not set](marking-tracing.md#rotary-zero-not-set)).
 - Without a sensor there is no Home: set the zero by hand after each controller restart.
 - In a resumed job, FocuZ asks about a rotary's position before the first action that turns it — a rotary action, a
   Rotary Jog or a Home row. A Home row that puts the zero back from the saved sensor position asks nothing.
-- In the Home action the rotary rows are **Home BJJCZ**, **Home B**, **Home A**, and they home in that order.
+- In the Home action the rotary rows are **Home BJJCZ**, **Home B**, **Home A**, and they home in that order. The **Home X** / **Home Y** row of a driver set as a rotary is not shown.
 
 ## Rotary Jog
 
