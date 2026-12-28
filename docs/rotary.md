@@ -295,6 +295,8 @@ difference.
 
 - Rotary A / B: the controller notes the very step the sensor trips on, and a sensor that trips near the edge of a
   step can read one step either way.
+  When **Steps/Rot** × **Gear Ratio** is not a whole number, a home made in another turn can read one step apart
+  with nothing moved, so one step is never asked about for such a rotary, also at **0** (it is written to the log).
 - BJJCZ rotary: a slow pass over the sensor finds it to within a few steps, then the home goes back and walks
   those few steps one at a time, so it knows the very step. Each home's log line says how closely the sensor was
   read (*sensor found: within N steps*). If the single steps could not settle it, a difference no larger than that
