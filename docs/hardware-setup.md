@@ -152,11 +152,12 @@ offered at all is the **Enable pulse width** switch under [Fiber pulse settings]
   laser source selection from your `markcfg7` (EZCad2: Laser Control, Fiber, Serial) and keeps the master oscillator
   closed between jobs for the sources EZCad2 keeps closed, whether or not this box is ticked. The log names the
   source and the resting state at every connect.
-- **Laser source selection** — not a field in FocuZ: it comes in with your `markcfg7`. Besides the resting state it
+- **Laser Source** — shown for reference, not a field you edit: it comes in with your `markcfg7`. Besides the resting state it
   sets how the laser is started and how each mark begins, including whether pulse-width commands are sent at all,
   and the imported maximum PWM frequency is applied at startup. To change the source, select it in EZCad2, then
   import the `markcfg7` again. A device with no imported `markcfg7`, and a source FocuZ has no dedicated handling
   for, is marked the way FocuZ always has, with the master oscillator closed between jobs.
+  Q-Pulse inputs are shown only for sources with pulse-width control, and only while **Enable pulse width** is on.
 
 ### Timing Defaults
 
