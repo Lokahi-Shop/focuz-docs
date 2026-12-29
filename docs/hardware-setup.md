@@ -147,7 +147,10 @@ offered at all is the **Enable pulse width** switch under [Fiber pulse settings]
   and the Settings Library's Q-Pulse fields (a template applied as a whole still brings its Q-Pulse with it). Nothing is changed or lost: each layer still marks with its stored Q-Pulse, as EZCad2 does with its box unticked; the value stays
   with its layer and comes back when you turn the switch on again, and a Test Grid sweep saved on Q-Pulse
   simply does not run while the switch is off. A `markcfg7` import sets the switch from the file.
-- **Laser leak handle** — closes the master oscillator between jobs on lasers that need it.
+- **Laser leak handle** — closes the master oscillator between jobs on lasers that need it. FocuZ also reads the
+  laser source selection from your `markcfg7` (EZCad2: Laser Control, Fiber, Serial) and keeps the master oscillator
+  closed between jobs for the sources EZCad2 keeps closed, whether or not this box is ticked. The log names the
+  source and the resting state at every connect.
 
 ### Timing Defaults
 

@@ -28,6 +28,8 @@ and traces nothing, so the outline you see never has an action missing.
 
 Every mode includes **cut sublayers**: the trace draws the cut band itself, so a band that reaches past the perimeter shows its full extent. Jog sublayers move an axis and have nothing to trace.
 
+A trace sends the red light's moves and nothing else: no laser power, frequency or pulse settings. The red dot moves at the trace speed the whole way, including the hop from one shape to the next, so you may see a faint line between shapes.
+
 Start Trace, confirm on the part, then stop it. Trace needs the controller connected.
 
 ### Tracing a rotary job
