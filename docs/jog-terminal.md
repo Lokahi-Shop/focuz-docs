@@ -9,6 +9,12 @@ motion-and-accessory controller FocuZ pairs with your galvo controller.
     extra. The **FocuZ:grbl controller is coming soon**: X / Y / Z motion, homing, the Terminal and the
     accessory relays described below light up once it's available and connected.
 
+!!! note "Not seeing these controls?"
+    While no FocuZ motion controller is connected, FocuZ leaves its controls out: the Terminal menu, the Motion
+    window's FocuZ box, motion actions and more. They appear when the controller connects. To show them without
+    one, switch off **Edit ▸ Preferences ▸ General ▸ Hide motion controls while no motion controller is
+    connected** ([Preferences](projects-files.md#preferences-edit-preferences)).
+
 ## The FocuZ:grbl controller
 
 FocuZ uses **two** controllers that work together:
