@@ -9,6 +9,12 @@ motion-and-accessory controller FocuZ pairs with your galvo controller.
     extra. The **FocuZ:grbl controller is coming soon**: X / Y / Z motion, homing, the Terminal and the
     accessory relays described below light up once it's available and connected.
 
+!!! note "Not seeing these controls?"
+    While no FocuZ motion controller is connected, FocuZ leaves its controls out: the Terminal menu, the Motion
+    window's FocuZ box, motion actions and more. They appear when the controller connects. To show them without
+    one, switch off **Edit ▸ Preferences ▸ General ▸ Hide motion controls while no motion controller is
+    connected** ([Preferences](projects-files.md#preferences-edit-preferences)).
+
 ## The FocuZ:grbl controller
 
 FocuZ uses **two** controllers that work together:
@@ -20,6 +26,11 @@ FocuZ uses **two** controllers that work together:
 
 FocuZ detects the FocuZ:grbl controller automatically when it connects (it identifies itself on the wire),
 so the homing, jogging, and accessory features described here light up once it's connected.
+
+In **Device ▸ Connection**, the square beside the port shows where the connection stands: **red** is not
+connected, **amber** means the port is open and FocuZ is waiting for the controller to answer (a second or two
+while the board starts), and **green** means a FocuZ controller has answered. The motion controls appear at green.
+A board that stays amber is not answering as a FocuZ controller.
 
 !!! note "Two controllers, one job"
     The galvo marks; the FocuZ:grbl controller handles motion and accessories. A job can interleave both —
@@ -73,9 +84,9 @@ reopen it from the menu at any time.
 
 ### Motorized axes (Enable X / Y / Z)
 
-Tell FocuZ which axes it drives with the **Enable X / Y / Z** checkboxes — found on
-**Device ▸ Connection** (below the FocuZ:grbl port selector) and in **Device ▸ Laser Setup**'s
-**Motorized Axis (FocuZ controlled)** section (both show the same setting). Enabling an axis includes it in operations
+Tell FocuZ which axes it drives with the **Enable X / Y / Z** checkboxes in **Device ▸ Laser Setup ▸ Axis**,
+under **Motorized Axis (FocuZ controlled)**. With the controller connected, **Device ▸ Connection** has an
+**Axis Settings...** button that opens that tab. Enabling an axis includes it in operations
 that need confident absolute positioning and shows its jog controls and Home button here on the Jog
 tab; a disabled axis is hidden. Whether a run requires a given axis to be homed depends on which axes
 are enabled and what the job does.
@@ -95,7 +106,9 @@ All three axes are **off by default**. Your choices persist until you change the
 !!! tip "Set the Z− limit switch so Z can never crash"
     Z homes up to its top switch, but a **Z− limit switch** at the bottom of travel is what stops a wrong move
     from driving the lens into the work or the bed. Mount it at a height where Z stops **before** anything
-    can touch, and enable it in **Device ▸ Connection ▸ Enable Limit Switches**.
+    can touch, and enable it in **Device ▸ Laser Setup ▸ Axis ▸ Linear limit switches**. The limit switch ticks are the
+    controller's own settings: they show what it reports while it is connected, and a changed tick is written to
+    it when you press **Save**.
 
 ### Position & limits
 

@@ -91,6 +91,14 @@ The dialog has four tabs; **OK** saves all of them at once.
   FocuZ is open. Your Windows power settings are not changed, and the request ends when FocuZ closes. Switched
   off, Windows may sleep while FocuZ is idle — a **run or a trace still keeps the PC awake** until it ends (a
   paused run included).
+- **Motion controls ▸ Hide motion controls while no motion controller is connected** — on by default. Most
+  machines have no motion controller, so the controls that exist only for one stay out of the way until a FocuZ
+  motion controller connects: the **Terminal** menu, the Motion window's FocuZ box and Rotary A / B strips, the
+  motion actions in **Add Action**, the **Jog** and **Motorized** sublayer choices, the lens Z columns, **Laser
+  Setup ▸ Axis**, and rotary homing. They all appear the moment the controller connects. The **BJJCZ Rotary**
+  strip and **Rotary Jog (BJJCZ)** always show. Nothing in a job changes: an action or sublayer a project already
+  holds stays visible, and Run checks it as before. Switch it **off** to see everything without a controller
+  connected, for example to set up motion ahead of time.
 - **Power ▸ Keep the display on while FocuZ is open** — off by default: the display follows your Windows setting.
   On, the screen stays on too (so the PC also never reaches its idle screen lock). Available while the first
   option is on.
