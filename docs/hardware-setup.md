@@ -147,13 +147,24 @@ offered at all is the **Enable pulse width** switch under [Fiber pulse settings]
 
 #### Fiber pulse settings
 
-- **Open MO delay** — delay after opening the laser's master oscillator before marking.
+- **Open MO delay** — delay after opening the laser's master oscillator before marking. It is the wait at the
+  start of every mark; 0 means no wait, and a mark waits at most 655 ms.
 - **Enable pulse width** — whether your source has pulse-width control (MOPA on, non-MOPA off). With it off,
   FocuZ hides every Q-Pulse input: the layer and sublayer rows, Vary Q-Pulse, the Test Grid's Q-Pulse sweeps
   and the Settings Library's Q-Pulse fields (a template applied as a whole still brings its Q-Pulse with it). Nothing is changed or lost: each layer still marks with its stored Q-Pulse, as EZCad2 does with its box unticked; the value stays
   with its layer and comes back when you turn the switch on again, and a Test Grid sweep saved on Q-Pulse
   simply does not run while the switch is off. A `markcfg7` import sets the switch from the file.
-- **Laser leak handle** — closes the master oscillator between jobs on lasers that need it.
+- **Laser leak handle** — on: the master oscillator is closed between passes and whenever no job is running. Off: it
+  stays open, unless your laser source is one that is kept closed either way (FocuZ reads the source selection from
+  your `markcfg7`; EZCad2: Laser Control, Fiber, Serial). The note beside the box says which applies, and the log
+  names the source and the resting state at every connect. FocuZ does not close the master oscillator between the
+  strokes inside a pass.
+- **Laser Source** — shown for reference, not a field you edit: it comes in with your `markcfg7`. Besides the resting state it
+  sets how the laser is started and how each mark begins, including whether pulse-width commands are sent at all,
+  and the imported maximum PWM frequency is applied at startup. To change the source, select it in EZCad2, then
+  import the `markcfg7` again. A device with no imported `markcfg7`, and a source FocuZ has no dedicated handling
+  for, is marked the way FocuZ always has, with the master oscillator closed between jobs.
+  Q-Pulse inputs are shown only for sources with pulse-width control, and only while **Enable pulse width** is on.
 
 ### Timing Defaults
 
