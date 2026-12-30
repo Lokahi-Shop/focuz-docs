@@ -135,6 +135,20 @@ board's rotary port.
   so use an offset that moves away from it (for example −5). A Home action further down the job is
   refused at Run if one of its axes isn't homed yet — move it to action #1. With it as action #1, Return
   to Start goes back to where the Home action left the machine.
+
+    **Z moves out of the way first.** When the action homes X or Y and its Z row is not ticked, FocuZ lifts Z to
+    the top of its travel before the axis homes, and puts Z back where it was once the homing and returns are done
+    — the order note shows it, e.g. *Order: Raise Z > Home X > Z back*. There is no question during a job. A job
+    saved before this was added does the same, so expect Z to travel on a Home X / Home Y action. Z must be homed
+    for this: if it isn't, Run stops and asks you to home Z first (or tick the Z row, which homes Z itself). With Z
+    not enabled FocuZ can't move it, and the start warning adds a line naming the axes that will home — keep Z
+    clear of their travel.
+
+    **If the job ends early with Z raised** (Stop, an error, or Cancel on a pause) by a Home action, or by a Go to
+    Position with **Return Z after** ticked, FocuZ asks **Return Z to where it was?** once the run has ended. It
+    states the height and how far down Z will travel, and reminds you that X and Y are where the run stopped —
+    check the lens will clear the part there. **No** leaves Z up; Home X / Home Y in the Motion window offers the
+    return again.
 - **Axis Jog (FocuZ)** — move an axis as a job step. Pausing the run holds the move and Continue
   finishes it; FocuZ checks the axis arrived before going on.
 - **Rotary Jog (BJJCZ)** — turn the rotary as a job step on your machine's rotary type (shown on

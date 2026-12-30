@@ -59,7 +59,9 @@ so a stray key can't start a run or bring up the pause prompt.
 - If an axis that needs homing isn't homed, a prompt offers to **home + run** or **run anyway** (see below).
 - A **safety confirmation** is the last step before the laser fires. Click **Run Sequence** to go ahead, or
   press **Esc** (or close the window) to cancel. It deliberately doesn't accept **Enter** — starting a job
-  takes a click, so a stray keypress can't fire the laser.
+  takes a click, so a stray keypress can't fire the laser. It lists what this job will do — mark, move an
+  axis — and, when the job homes X or Y on a machine whose Z is not enabled, names those axes so you can keep Z
+  clear of their travel.
 
 ### Galvo + FocuZ:grbl coordination
 
