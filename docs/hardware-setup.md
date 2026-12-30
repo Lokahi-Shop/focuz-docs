@@ -217,6 +217,10 @@ BJJCZ IO, Power Map, Test Grid defaults and your Preferences — plus a copy of 
 Your license, recent files, the Library and your projects are not included — nor the update-check choice
 (License ▸ Software Updates), which stays as it is on each computer.
 
+The file also notes which laser board the computer last connected to — the board's name, version and
+serial number, as the **Device ▸ Connection** card shows them — so Support can see the hardware when
+you send the file. An import does not use that note.
+
 **Import All Settings…** replaces all of those with the ones in a file. FocuZ shows where and when the
 file was made, warns that everything will be overwritten, and that a **restart is required**. On
 **OK** it backs up your current settings first (`%AppData%\FocuZ\backups`, a file you can import
