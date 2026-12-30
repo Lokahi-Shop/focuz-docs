@@ -93,10 +93,12 @@ The dialog has three tabs; **OK** saves all of them at once.
   On, the screen stays on too (so the PC also never reaches its idle screen lock). Available while the first
   option is on.
 - **Log** — the rolling log line cap, and a button to clear the log.
-- **Experimental ▸ Add a 2.4 s wait between slices** — off by default: a 3D Slice action sends one slice straight
-  after another. On, FocuZ waits about 2.4 seconds between slices. It is there for strain testing — pushing a
-  laser board past what its buffer can hold — and is not needed for normal use. It changes the job time (the
-  time estimate follows it), not what is marked.
+- **Experimental ▸ Add a 2.4 s wait between passes and slices** — off by default: a 3D Slice action sends one
+  slice straight after another, and the repeated passes of a 2D, 3D Cut or 3D Shadow layer follow one another the
+  same way. On, FocuZ waits about 2.4 seconds between them. It is there for strain testing — pushing a laser board
+  past what its buffer can hold — and is not needed for normal use. It changes the job time (the time estimate
+  follows it), not what is marked. Rotary actions have their own setting (Settle between splits), and the Test
+  Grid and Z Focus Test always keep the wait.
 
 !!! note "What keep-awake cannot do"
     Closing a laptop lid, the power button, **Start ▸ Sleep** and a critically low battery still put the PC to
