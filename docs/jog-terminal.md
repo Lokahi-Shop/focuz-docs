@@ -79,9 +79,9 @@ reopen it from the menu at any time.
 
 ### Motorized axes (Enable X / Y / Z)
 
-Tell FocuZ which axes it drives with the **Enable X / Y / Z** checkboxes — found on
-**Device ▸ Connection** (below the FocuZ:grbl port selector) and in **Device ▸ Laser Setup**'s
-**Motorized Axis (FocuZ controlled)** section (both show the same setting). Enabling an axis includes it in operations
+Tell FocuZ which axes it drives with the **Enable X / Y / Z** checkboxes in **Device ▸ Laser Setup ▸ Axis**,
+under **Motorized Axis (FocuZ controlled)**. With the controller connected, **Device ▸ Connection** has an
+**Axis Settings...** button that opens that tab. Enabling an axis includes it in operations
 that need confident absolute positioning and shows its jog controls and Home button here on the Jog
 tab; a disabled axis is hidden. Whether a run requires a given axis to be homed depends on which axes
 are enabled and what the job does.
@@ -101,7 +101,9 @@ All three axes are **off by default**. Your choices persist until you change the
 !!! tip "Set the Z− limit switch so Z can never crash"
     Z homes up to its top switch, but a **Z− limit switch** at the bottom of travel is what stops a wrong move
     from driving the lens into the work or the bed. Mount it at a height where Z stops **before** anything
-    can touch, and enable it in **Device ▸ Connection ▸ Enable Limit Switches**.
+    can touch, and enable it in **Device ▸ Laser Setup ▸ Axis ▸ Limit switches**. The limit switch ticks are the
+    controller's own settings: they show what it reports while it is connected, and a changed tick is written to
+    it when you press **Save**.
 
 ### Position & limits
 

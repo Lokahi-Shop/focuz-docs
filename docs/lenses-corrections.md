@@ -107,7 +107,7 @@ and shows the **Offset** saved with that lens, or **Z not set** until a focal ha
 > Z positions.
 
 > The **FocuZ (custom GRBL)** section shows its controls only when a FocuZ compatible controller is
-> connected, and **Z Lens focus** only when the **Z** axis is enabled too (Device ▸ Connection) — otherwise
+> connected, and **Z Lens focus** only when the **Z** axis is enabled too (Device ▸ Laser Setup ▸ Axis) — otherwise
 > it says so. Without a motorized Z there is nothing for FocuZ to save a focal height against.
 
 Everything stored against a lens — the correction source, field size, angle, WCS offset, and the saved
