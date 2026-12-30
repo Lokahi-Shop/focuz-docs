@@ -465,7 +465,8 @@ large 3D models this can take a moment.
 ## Timings
 
 Per-layer or per-action overrides for laser/jump timing (laser on/off, polygon corner, end delays; jump
-speed and ramp). Choose **Device** to use this machine's defaults from
+speed and ramp). On Contour fills the polygon delay is applied at corners only — see
+[Polygon delay on Contour fills](hardware-setup.md#polygon-delay-on-contour-fills-corners-only). Choose **Device** to use this machine's defaults from
 [Laser Setup](hardware-setup.md#timing-defaults), or **Custom** to give that layer its own eight values.
 A Custom layer keeps every value you set, including any that happen to equal the defaults, so a later change
 to the Timing Defaults never reaches it; the small reset arrows put a value back to the current default. A sublayer

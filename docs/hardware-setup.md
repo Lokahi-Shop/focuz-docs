@@ -85,6 +85,8 @@ default and the recommended choice).
     | Freq Min / Max | 1 – 9999 kHz |
     | Curve Tolerance | 0.001 – 1 mm |
     | Closed Path Tolerance | 0 – 1 mm |
+    | Contour Corner Angle | 0 – 180° (0 = off) |
+    | Contour Corner Distance | 0.01 – 5 mm |
     | Open MO Delay | 0 – 10000 ms |
     | Delay On / Off / End / Polygon | 0 – 65535 µs |
     | Jump Speed | 1 – 20000 mm/s |
@@ -156,6 +158,43 @@ values. They replace FocuZ's built-in timings: every layer and sublayer whose Ti
 them at mark time, and a layer in **Custom** timing mode keeps its own eight values instead, whatever the
 defaults become (see [Timings](sequencer.md#timings)). These values are yours to tune for mark quality — a
 `markcfg7` has none, and an import asks before touching them.
+
+### Polygon delay on Contour fills: corners only
+
+The laser controller waits the **Polygon** delay at every point of a path, not only at sharp corners. A Contour
+ring has as many points as the outline it was built from, so on traced or stair-stepped art (a scan, a model's
+outline) some stretches hold many points per millimeter and others almost none. The stretches with more points got
+more laser time, and the mark came out deeper there.
+
+On **Contour** rings FocuZ therefore sends the polygon delay **only at corners**. Along the rest of the ring the
+delay is 0, so every millimeter of a ring gets the same laser time whatever the art's point spacing. Two boxes in
+**Device ▸ Laser Setup ▸ Configuration** decide what a corner is:
+
+- **Contour Corner Angle (°)** — default **30**. A point is a corner when the path turns by this angle or more.
+  **0** switches the feature off: the polygon delay is applied at every point, as in earlier versions.
+- **Contour Corner Dist. (mm)** — default **0.1**. The turn is measured between the direction of the path over this
+  distance before the point and over this distance after it — not at the point itself — so the small steps of a
+  traced outline read as the curve they stand for. A curve tighter than about twice this distance counts as a
+  corner.
+
+It applies to:
+
+- the rings of a **Contour** fill (2D layers and 3D Slice layers), in both Rings and Continuous style;
+- a [cut band](cut-band.md) filled with **Contour**: its rings and its two edge outlines.
+
+It does not apply to line fills, to the outlines of your art, or to rotary and 2D Grid marking — those keep the
+polygon delay at every point. Only the polygon delay changes: laser on / off, end and jump delays, speed, power and
+frequency are sent as before, and the corner value is the layer's own Polygon delay (its Custom timing, or the
+Timing Default).
+
+!!! warning "Contour settings found with an earlier version need a new test"
+    With the delay at corners only, a Contour ring gets less laser time per pass than before — on dense art, several
+    times less — and a pass is that much quicker. A depth or cut-through setting you found earlier will mark
+    shallower. Run a new test and expect to need more passes or a lower speed. To keep the earlier behavior, set
+    **Contour Corner Angle** to **0**.
+
+The Sequencer's time estimate follows the setting, and the log line *Polygon delay at corners only* reports how
+many corners each pass found.
 
 ## Power Map (Device ▸ Power Map)
 
