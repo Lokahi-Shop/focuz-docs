@@ -475,6 +475,13 @@ Each is a **fixture profile** in Rotary Setup with its own action:
 - **Turntable** — a profile for a part that spins about the beam axis; its motor settings drive
   the **Rotary Jog** action today, and its marking action is on the roadmap.
 
+## Resuming a rotary job
+
+A rotary job that stopped partway can be started again at a revolution and a split with a
+[Resume Job](resume-job.md#rotary-jobs) action. FocuZ puts the rotary zero back from the run's record when the laser
+controller kept its power; after a power loss it shows the angle the part should be at and asks you to confirm the
+part has not turned.
+
 ## Rotary Jog
 
 **Rotary Jog (BJJCZ)** (Sequencer › Motion) turns the part as a step inside a sequence — between
