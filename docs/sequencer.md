@@ -58,6 +58,14 @@ back the node and its artwork together.
 - **Run once after all** on a Mark or Cut sublayer fires it once more after its layer's final pass and that
   pass's sublayers — a finishing or cleaning pass. Set **Run every** to 0 to make it fire *only* at the
   end. Not offered on rotary actions.
+- **Area** on a Mark sublayer of a 3D Slice layer sets what it fills each time it runs. **Current slice**
+  (the default) fills the slice it runs after. **Since last run** fills every slice marked since it last ran, as
+  one area. Use it for a pass that runs every few slices, such as a cleaning pass: on a slope each slice leaves a
+  step that the next slice no longer covers, and this choice covers those steps too. Areas it has already
+  covered, and that no later slice marks, are not done again. With **Run once after all** it covers the slices
+  after its last run (every slice when **Run every** is 0). **Total** fills every slice marked so far, as one
+  area, every time it runs. The larger choices cover more area, so they take longer; the time estimate and the
+  Preview follow the setting.
 
 ## Action types
 
