@@ -46,7 +46,9 @@ On a rotary action the trace follows the **splits**, not the flat artwork:
   rectangle, exactly as on a flat job, without rotating. A design that wraps further than the lens
   field reaches is clipped to the field.
 
-Full and Single Layer always return the rotary to zero when they finish or are stopped.
+Full and Single Layer always return the rotary to zero when they finish or are stopped. If the rotary can't
+make a move during a trace, the trace ends there with a message instead of showing the later splits at the wrong
+angle.
 
 ## Running a job
 
@@ -81,6 +83,22 @@ If the Z axis is enabled but not homed when you Run, FocuZ shows a prompt to **h
 action #1 counts like a Home action here — it homes Z itself, so there is no prompt. A **Return to Start** action is
 refused at Run when Z isn't homed at that point, or when a Lens Change before it leaves a lens other than the one the
 run began with installed.
+
+### Rotary zero not set
+
+If the job marks on a rotary whose position shows with a **~** in the Motion window, its zero has not been set, and
+**Run** says so before anything starts. Choose **Cancel**, turn the part to where the job starts and press
+**Set Zero** (or **Home** when a saved zero can be put back), then press Run again. **Run anyway** marks from the
+zero as it is: where the rotary stood when its controller connected or restarted, or where a home left it. That
+is not where the rotary stands now if it has turned since.
+
+The warning comes after the other checks Run makes when it is pressed. With a **Resume Job** action in the job it looks
+only at the actions the resume will run, and leaves a rotary the resume has a recorded position for to the resume's
+own rotary step.
+
+The warning does not show when a **Home (FocuZ)** action homes that rotary before the job's first rotary mark and the
+home can put the zero back. See [Homing the BJJCZ rotary](rotary.md#homing-the-bjjcz-rotary) and
+[Rotary A / B](rotary.md#rotary-a-b-on-the-focuzgrbl-controller).
 
 ## Progress
 

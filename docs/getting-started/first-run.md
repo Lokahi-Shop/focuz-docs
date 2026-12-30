@@ -34,7 +34,7 @@ still imports, but FocuZ tells you so and keeps marking and tracing disabled.
 !!! note "Rotary settings come in with the import"
     If your machine has a rotary, its motor settings — steps per rotation, gear ratio, direction and
     speeds — are applied to all three fixture profiles (**Chuck**, **Roller** and **Turntable**). Check
-    and fine-tune each one later under **Device ▸ Rotary Setup**: that's where each fixture's own settings
+    and fine-tune each one later under **Device ▸ Rotary Settings**: that's where each fixture's own settings
     live, along with the default part diameter and split values for new rotary actions. See
     [Rotary Marking](../rotary.md).
 
