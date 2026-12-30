@@ -27,6 +27,11 @@ FocuZ uses **two** controllers that work together:
 FocuZ detects the FocuZ:grbl controller automatically when it connects (it identifies itself on the wire),
 so the homing, jogging, and accessory features described here light up once it's connected.
 
+In **Device ▸ Connection**, the square beside the port shows where the connection stands: **red** is not
+connected, **amber** means the port is open and FocuZ is waiting for the controller to answer (a second or two
+while the board starts), and **green** means a FocuZ controller has answered. The motion controls appear at green.
+A board that stays amber is not answering as a FocuZ controller.
+
 !!! note "Two controllers, one job"
     The galvo marks; the FocuZ:grbl controller handles motion and accessories. A job can interleave both —
     for example, jog an axis, switch on air assist, mark, then switch it off. How they coordinate within a
